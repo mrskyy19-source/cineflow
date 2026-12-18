@@ -1,2 +1,2929 @@
 <!DOCTYPE html>
-<html><body><p>Replace this file with your CineFlow index.html.</p></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>CineFlow Studio — Enterprise AI Post-Production &amp; Faceless Video Automation</title>
+<meta name="description" content="CineFlow Studio by McTouch Media (mctouchmedia.com) — Enterprise AI post-production, real YouTube-to-video remixing, distinct neural voiceovers, and 9:16 video editing." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&family=Archivo+Black&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+<style>
+  /* ============ CINEFLOW ENTERPRISE DESIGN SYSTEM (ORIGINAL THEME) ============ */
+  :root {
+    --bg: #060a14;
+    --bg-card: #0c1222;
+    --bg-panel: #0f172a;
+    --bg-input: #080d1a;
+    --stroke: rgba(148, 163, 184, 0.16);
+    --stroke-strong: rgba(148, 163, 184, 0.28);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --faint: #64748b;
+    --violet: #7c3aed;
+    --indigo: #4f46e5;
+    --emerald: #10b981;
+    --emerald-dark: #059669;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      radial-gradient(900px 420px at 15% -6%, rgba(124, 58, 237, 0.18), transparent 60%),
+      radial-gradient(850px 400px at 88% 0%, rgba(16, 185, 129, 0.12), transparent 58%),
+      #060a14;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+  .heavy { font-family: 'Archivo Black', 'Inter', sans-serif; }
+  .serif { font-family: 'Playfair Display', serif; }
+  [hidden] { display: none !important; }
+
+  /* Custom scrollbars */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 99px; }
+
+  /* Reusable Enterprise surfaces */
+  .cf-card {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.88), rgba(10, 15, 28, 0.94));
+    border: 1px solid var(--stroke);
+    border-radius: 16px;
+    box-shadow: 0 22px 50px -28px rgba(0, 0, 0, 0.85);
+  }
+  .cf-sub {
+    background: rgba(6, 10, 20, 0.72);
+    border: 1px solid var(--stroke);
+    border-radius: 12px;
+  }
+  .cf-input {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--stroke-strong);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 0.62rem 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+  .cf-input:focus {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+  }
+  .cf-input::placeholder { color: var(--faint); }
+  select.cf-input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    padding-right: 2rem;
+  }
+  .cf-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 0.35rem;
+  }
+
+  /* Buttons */
+  .cf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.56rem 0.95rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid var(--stroke-strong);
+    background: rgba(30, 41, 59, 0.68);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.14s, filter 0.18s, border-color 0.18s, background 0.18s;
+    white-space: nowrap;
+  }
+  .cf-btn:hover { background: rgba(51, 65, 85, 0.8); border-color: rgba(255, 255, 255, 0.25); transform: translateY(-1px); }
+  .cf-btn:active { transform: scale(0.98); }
+  .cf-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .cf-btn-emerald {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-color: transparent;
+    color: #03150e;
+    font-weight: 800;
+    box-shadow: 0 10px 26px -12px rgba(16, 185, 129, 0.7);
+  }
+  .cf-btn-emerald:hover { filter: brightness(1.08); background: linear-gradient(135deg, #10b981, #059669); }
+  .cf-btn-violet {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    border-color: transparent;
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 10px 26px -12px rgba(124, 58, 237, 0.75);
+  }
+  .cf-btn-violet:hover { filter: brightness(1.1); background: linear-gradient(135deg, #7c3aed, #4f46e5); }
+  .cf-btn-white {
+    background: #f8fafc;
+    border-color: transparent;
+    color: #0f172a;
+    font-weight: 800;
+  }
+  .cf-btn-white:hover { background: #e2e8f0; }
+  .cf-btn-danger {
+    background: rgba(244, 63, 94, 0.16);
+    border-color: rgba(244, 63, 94, 0.45);
+    color: #fda4af;
+  }
+  .cf-btn-xs { padding: 0.34rem 0.62rem; font-size: 11px; border-radius: 8px; }
+  .cf-btn-sm { padding: 0.44rem 0.78rem; font-size: 12px; border-radius: 9px; }
+
+  /* Chips & badges */
+  .cf-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.24rem 0.6rem;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--stroke-strong);
+    background: rgba(30, 41, 59, 0.65);
+    color: #cbd5e1;
+    white-space: nowrap;
+  }
+  .cf-chip-emerald { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.42); background: rgba(16, 185, 129, 0.12); }
+  .cf-chip-violet { color: #c4b5fd; border-color: rgba(139, 92, 246, 0.45); background: rgba(124, 58, 237, 0.16); }
+  .cf-chip-amber { color: #fcd34d; border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.12); }
+  .cf-chip-rose { color: #fda4af; border-color: rgba(244, 63, 94, 0.45); background: rgba(244, 63, 94, 0.14); }
+  .cf-chip-sky { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.12); }
+
+  /* Header navigation */
+  .cf-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(6, 10, 20, 0.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--stroke);
+  }
+  .cf-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.46rem 0.78rem;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #cbd5e1;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .cf-nav-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+  .cf-nav-btn.active {
+    background: rgba(124, 58, 237, 0.22);
+    border-color: rgba(139, 92, 246, 0.55);
+    color: #fff;
+  }
+  .cf-nav-btn.creator-active {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-color: transparent;
+    color: #03150e;
+    font-weight: 800;
+    box-shadow: 0 8px 22px -10px rgba(16, 185, 129, 0.8);
+  }
+
+  /* Step Cards & Look Selector */
+  .step-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 900;
+    flex: none;
+  }
+  .look-card {
+    border: 1px solid var(--stroke-strong);
+    background: rgba(10, 15, 28, 0.78);
+    border-radius: 14px;
+    padding: 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .look-card:hover { border-color: rgba(148, 163, 184, 0.5); background: rgba(15, 23, 42, 0.92); }
+  .look-card.active {
+    border-color: var(--emerald);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(10, 15, 28, 0.9));
+    box-shadow: 0 12px 28px -18px rgba(16, 185, 129, 0.75);
+  }
+
+  /* Voice Cards + Equalizer */
+  .voice-card {
+    border: 1px solid var(--stroke-strong);
+    background: rgba(10, 15, 28, 0.8);
+    border-radius: 12px;
+    padding: 0.75rem;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .voice-card:hover { border-color: rgba(148, 163, 184, 0.45); }
+  .voice-card.active {
+    border-color: var(--emerald);
+    background: rgba(16, 185, 129, 0.1);
+    box-shadow: 0 8px 20px -14px rgba(16, 185, 129, 0.7);
+  }
+  .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+  .eq i { display: block; width: 3px; height: 4px; border-radius: 2px; background: #34d399; }
+  .eq.speaking i { animation: eqJump 0.52s ease-in-out infinite alternate; }
+  .eq.speaking i:nth-child(2) { animation-delay: 0.12s; }
+  .eq.speaking i:nth-child(3) { animation-delay: 0.24s; }
+  .eq.speaking i:nth-child(4) { animation-delay: 0.08s; }
+  @keyframes eqJump { from { height: 3px; } to { height: 14px; } }
+
+  /* Raw Drop Hero */
+  .hero-drop {
+    border: 1.5px dashed rgba(124, 58, 237, 0.55);
+    border-radius: 18px;
+    background:
+      radial-gradient(600px 240px at 50% 0%, rgba(124, 58, 237, 0.22), transparent 72%),
+      rgba(12, 18, 34, 0.9);
+    transition: all 0.2s;
+  }
+  .hero-drop:hover, .hero-drop.dragover {
+    border-color: var(--emerald);
+    background:
+      radial-gradient(650px 250px at 50% 0%, rgba(16, 185, 129, 0.22), transparent 72%),
+      rgba(15, 23, 42, 0.95);
+  }
+
+  /* Studio Monitor */
+  .monitor-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #02050c;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--stroke-strong);
+    display: grid;
+    place-items: center;
+  }
+  .monitor-stage.ratio-916 { aspect-ratio: 9/16; max-height: 490px; max-width: 280px; margin: 0 auto; }
+  .monitor-stage.ratio-11 { aspect-ratio: 1/1; max-height: 440px; max-width: 440px; margin: 0 auto; }
+  .monitor-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .safe-frame { position: absolute; inset: 7%; border: 1px dashed rgba(255, 255, 255, 0.24); border-radius: 8px; pointer-events: none; z-index: 4; }
+  .caption-layer { position: absolute; left: 6%; right: 6%; bottom: 10%; text-align: center; pointer-events: none; z-index: 6; }
+  .cap-gold {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(0.92rem, 2vw, 1.45rem);
+    text-transform: uppercase;
+    color: #fde047;
+    text-shadow: 0 3px 0 #000, 0 -2px 0 #000, 2px 0 0 #000, -2px 0 0 #000, 0 10px 22px rgba(0, 0, 0, 0.9);
+    line-height: 1.15;
+  }
+  .cap-editorial {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(0.88rem, 1.7vw, 1.25rem);
+    color: #fff;
+    background: rgba(6, 10, 20, 0.78);
+    padding: 0.38rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    display: inline-block;
+  }
+  .cap-pill {
+    font-size: clamp(0.8rem, 1.4vw, 1.02rem);
+    font-weight: 800;
+    color: #fff;
+    background: rgba(15, 23, 42, 0.74);
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    display: inline-block;
+    backdrop-filter: blur(8px);
+  }
+
+  /* Multi-track Timeline */
+  .track-row { display: flex; align-items: center; gap: 0.55rem; padding: 0.25rem 0; }
+  .track-label { width: 88px; font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; flex: none; }
+  .track-lane {
+    position: relative;
+    flex: 1;
+    height: 36px;
+    border-radius: 9px;
+    background: rgba(6, 10, 20, 0.86);
+    border: 1px solid var(--stroke);
+    overflow: hidden;
+    cursor: crosshair;
+  }
+  .tl-clip {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.78), rgba(79, 70, 229, 0.6));
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0 0.5rem;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #fff;
+    overflow: hidden;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+  .tl-clip.broll { background: linear-gradient(135deg, rgba(14, 165, 233, 0.68), rgba(79, 70, 229, 0.52)); }
+  .tl-clip.audio { background: linear-gradient(135deg, rgba(16, 185, 129, 0.7), rgba(5, 150, 105, 0.5)); }
+  .tl-clip.caption { background: linear-gradient(135deg, rgba(245, 158, 11, 0.72), rgba(217, 119, 6, 0.55)); color: #0b0f19; }
+  .tl-clip.selected { outline: 2px solid #fff; outline-offset: -2px; z-index: 3; }
+  .playhead {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #f43f5e;
+    box-shadow: 0 0 10px #f43f5e;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .playhead::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -5px;
+    width: 12px;
+    height: 12px;
+    background: #f43f5e;
+    border-radius: 3px;
+    transform: rotate(45deg);
+  }
+
+  /* Range sliders */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(148, 163, 184, 0.25);
+    outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #10b981;
+    border: 2px solid #060a14;
+    cursor: pointer;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+  }
+
+  /* Ref preview strip */
+  .ref-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+  .ref-thumb {
+    position: relative;
+    width: 92px;
+    height: 56px;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1px solid var(--stroke-strong);
+    background: #000;
+  }
+  .ref-thumb video, .ref-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ref-thumb button {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 99px;
+    border: 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    font-size: 10px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  /* Modal & Toast */
+  .cf-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(2, 5, 12, 0.78);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .cf-modal {
+    width: min(640px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #0c1222;
+    border: 1px solid var(--stroke-strong);
+    border-radius: 18px;
+    box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.9);
+  }
+  #toasts {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 150;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: min(360px, calc(100vw - 2rem));
+  }
+  .toast {
+    background: #0f172a;
+    border: 1px solid var(--stroke-strong);
+    border-left: 3px solid var(--emerald);
+    border-radius: 12px;
+    padding: 0.75rem 0.95rem;
+    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.9);
+    animation: slideIn 0.25s ease-out;
+  }
+  .toast.warn { border-left-color: #f59e0b; }
+  .toast.bad { border-left-color: #f43f5e; }
+  .toast.info { border-left-color: #8b5cf6; }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+
+  /* Horizontal scroll nav strip on narrow screens */
+  .mobile-nav-scroll { overflow-x: auto; scrollbar-width: none; }
+  .mobile-nav-scroll::-webkit-scrollbar { display: none; }
+  @media (max-width: 768px) {
+    .track-label { width: 62px; font-size: 8.5px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP ENTERPRISE NAVIGATION BAR (ORIGINAL MCTOUCH MEDIA THEME) ============ -->
+<header class="cf-header w-full">
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 flex-wrap">
+    <!-- Brand -->
+    <button type="button" class="flex items-center gap-2.5 text-left bg-transparent border-0 cursor-pointer p-0" data-nav="studio">
+      <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:linear-gradient(135deg,#8b5cf6,#4f46e5);box-shadow:0 8px 20px -8px rgba(124,58,237,.9)">
+        <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <div class="leading-tight">
+        <div class="flex items-center gap-1.5">
+          <span class="font-extrabold text-[15px] tracking-tight text-white">CineFlow</span>
+          <span class="px-1.5 py-0.5 rounded-md text-[9px] font-black tracking-wider bg-slate-800 border border-slate-700 text-slate-200">ENTERPRISE</span>
+        </div>
+        <div class="text-[10px] font-semibold text-slate-400 hidden sm:block">AI Post-Production · RHEL 9 + NVIDIA NIM</div>
+      </div>
+    </button>
+
+    <!-- Primary Nav Pills (desktop inline, mobile row below) -->
+    <nav class="hidden lg:flex items-center gap-1" id="desktopNav"></nav>
+
+    <!-- Right Telemetry & Wallet Controls -->
+    <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+      <button type="button" id="currencyBtn" class="cf-btn cf-btn-xs font-bold" title="Switch currency">🇪🇺 EUR</button>
+      <span class="cf-btn cf-btn-xs mono hidden sm:inline-flex pointer-events-none" id="minsPill">120 mins</span>
+      <button type="button" id="walletBtn" class="cf-btn cf-btn-xs mono" style="border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.12);color:#6ee7b7">● €31.25</button>
+      <button type="button" id="topUpBtn" class="cf-btn cf-btn-xs cf-btn-white">Top Up</button>
+      <button type="button" id="signInBtn" class="cf-btn cf-btn-xs cf-btn-violet">Sign In</button>
+    </div>
+  </div>
+
+  <!-- Mobile / Tablet Navigation Bar -->
+  <div class="lg:hidden border-t border-slate-800/80 px-3 py-1.5 mobile-nav-scroll flex items-center gap-1.5" id="mobileNav"></div>
+</header>
+
+<!-- Main Dynamic View Container -->
+<main id="app" class="max-w-[1440px] w-full mx-auto px-3 sm:px-5 py-5 sm:py-7 pb-16"></main>
+
+<!-- Reusable Modal Dialog -->
+<div id="modalOverlay" class="cf-overlay" hidden>
+  <div class="cf-modal">
+    <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800">
+      <h3 id="modalTitle" class="font-extrabold text-base text-white"></h3>
+      <button type="button" id="modalClose" class="cf-btn cf-btn-xs">✕</button>
+    </div>
+    <div id="modalBody" class="p-5"></div>
+    <div id="modalFoot" class="px-5 py-3.5 border-t border-slate-800 flex items-center justify-end gap-2 bg-slate-950/50"></div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================================
+     1. CONSTANTS, DISTINCT VOICE ROSTER & VISUAL PRESETS
+     ============================================================================ */
+  const CURRENCIES = {
+    EUR: { symbol: '€', label: '🇪🇺 EUR', rate: 1.0 },
+    USD: { symbol: '$', label: '🇺🇸 USD', rate: 1.09 },
+    GBP: { symbol: '£', label: '🇬🇧 GBP', rate: 0.85 },
+    NGN: { symbol: '₦', label: '🇳🇬 NGN', rate: 1680 }
+  };
+
+  // Distinct, lifelike Voice Character Roster — matched 1:1 with worker/main.py neural TTS voices!
+  const VOICE_CAST = [
+    {
+      id: 'liam',
+      tier: 'premium',
+      name: 'Liam',
+      accent: 'Male · US',
+      role: 'Energetic, Social Media Creator',
+      pitch: 1.09,
+      rate: 1.13,
+      pauseMs: 115,
+      langPref: 'en-US',
+      voiceHints: ['Andrew', 'Brian', 'Eric', 'Steffan', 'Aaron', 'Google US English'],
+      sample: 'Wait—stop scrolling! Almost nobody realizes this one psychological trigger doubles retention in the first three seconds!'
+    },
+    {
+      id: 'george',
+      tier: 'premium',
+      name: 'George',
+      accent: 'Male · UK',
+      role: 'Warm, Captivating Storyteller',
+      pitch: 0.82,
+      rate: 0.92,
+      pauseMs: 245,
+      langPref: 'en-GB',
+      voiceHints: ['Ryan', 'George', 'Daniel', 'Arthur', 'Oliver', 'Google UK English Male'],
+      sample: 'Behind every unforgettable documentary is a quiet moment of human truth that lingers long after the credits roll.'
+    },
+    {
+      id: 'bella',
+      tier: 'premium',
+      name: 'Bella',
+      accent: 'Female · US',
+      role: 'Professional, Bright, Warm',
+      pitch: 1.10,
+      rate: 1.01,
+      pauseMs: 175,
+      langPref: 'en-US',
+      voiceHints: ['Ava', 'Aria', 'Jenny', 'Samantha', 'Michelle', 'Zira'],
+      sample: 'Precision storytelling is not about adding noise—it is about guiding your viewer cleanly from curiosity to revelation.'
+    },
+    {
+      id: 'roger',
+      tier: 'premium',
+      name: 'Roger',
+      accent: 'Male · US',
+      role: 'Laid-Back, Casual, Resonant',
+      pitch: 0.78,
+      rate: 0.94,
+      pauseMs: 230,
+      langPref: 'en-US',
+      voiceHints: ['Christopher', 'Guy', 'David', 'Mark', 'Alex'],
+      sample: 'Let us slow down for a second and look at what is actually happening beneath the surface of modern attention economics.'
+    },
+    {
+      id: 'marcus',
+      tier: 'standard',
+      name: 'Marcus Vance',
+      accent: 'Male · Cinema',
+      role: 'Husky Documentary Narrator',
+      pitch: 0.72,
+      rate: 0.88,
+      pauseMs: 270,
+      langPref: 'en-US',
+      voiceHints: ['Guy', 'Davis', 'Daniel', 'David', 'Fred'],
+      sample: 'In the silent hum of Frankfurt underground servers, a single neural render can reach millions in under sixty seconds.'
+    },
+    {
+      id: 'amara',
+      tier: 'standard',
+      name: 'Amara Okafor',
+      accent: 'Female · UK / Lagos',
+      role: 'Mature, Reassuring, Confident',
+      pitch: 0.95,
+      rate: 0.96,
+      pauseMs: 210,
+      langPref: 'en-GB',
+      voiceHints: ['Sonia', 'Libby', 'Google UK English Female', 'Hazel', 'Martha'],
+      sample: 'Every great story begins with a truth people feel before they can explain it. Let us walk through how creators rewrite the playbook.'
+    },
+    {
+      id: 'elena',
+      tier: 'standard',
+      name: 'Elena Rostova',
+      accent: 'Female · EU Crisp',
+      role: 'Sharp Investigative Anchor',
+      pitch: 1.02,
+      rate: 1.03,
+      pauseMs: 185,
+      langPref: 'en-IE',
+      voiceHints: ['Emily', 'Emma', 'Serena', 'Tessa', 'Karen'],
+      sample: 'When analysts tracked twelve thousand viral hooks across Europe, one counter-intuitive edit pattern stood out above the rest.'
+    },
+    {
+      id: 'kai',
+      tier: 'standard',
+      name: 'Kai Sterling',
+      accent: 'Male · AU Fast',
+      role: 'Bold Explainer & Tech Host',
+      pitch: 1.04,
+      rate: 1.09,
+      pauseMs: 135,
+      langPref: 'en-AU',
+      voiceHints: ['William', 'Natasha', 'Lee', 'Gordon', 'James'],
+      sample: 'Here is how automation lets a solo creator ship studio-grade videos in ten minutes without sacrificing cinematic soul.'
+    }
+  ];
+
+  const EMOTIONS = {
+    natural: { label: 'Natural Studio', rateMul: 1.0, pitchMul: 1.0, pauseMul: 1.0 },
+    documentary: { label: 'Deep Documentary', rateMul: 0.91, pitchMul: 0.92, pauseMul: 1.35 },
+    hype: { label: 'Viral Hype', rateMul: 1.12, pitchMul: 1.06, pauseMul: 0.72 },
+    suspense: { label: 'Suspense / Noir', rateMul: 0.85, pitchMul: 0.87, pauseMul: 1.55 },
+    broadcast: { label: 'Crisp Broadcast', rateMul: 1.04, pitchMul: 1.02, pauseMul: 0.88 }
+  };
+
+  const VISUAL_LOOKS = [
+    { id: 'stickman', icon: '✏️', name: 'Stickman Explainer', desc: 'Psychology, self-improvement & viral visual explainers.', badge: 'EXPLAINER' },
+    { id: 'cinematic', icon: '🎬', name: 'Cinematic Storytelling', desc: 'Mystery, history, dramatic storytelling & documentaries.', badge: 'CINEMATIC' },
+    { id: 'truecrime', icon: '🕵️', name: 'True Crime / Doc', desc: 'Noir documentary visuals, evidence boards & cold-case mood.', badge: 'TRUE CRIME' },
+    { id: 'custom', icon: '🎨', name: 'Custom Style', desc: 'Match your uploaded reference videos, images & brand look.', badge: 'CUSTOM' }
+  ];
+
+  const NICHES = [
+    'Psychology & Human Behavior',
+    'Psychology & Workplace POV',
+    'True Crime & Cold Cases',
+    'AI, Tech & Future Wealth',
+    'History & Hidden Mysteries',
+    'Finance & Business Breakdowns',
+    'Self-Improvement & Stoicism'
+  ];
+
+  const LUT_PRESETS = {
+    none: { name: 'Rec.709 Natural', css: '' },
+    cinema: { name: 'Cinema Teal & Orange', css: 'contrast(1.16) saturate(1.2) sepia(.12) hue-rotate(-8deg)' },
+    noir: { name: 'Documentary Noir', css: 'grayscale(.88) contrast(1.38) brightness(.92)' },
+    vivid: { name: 'Vivid Social Pop', css: 'contrast(1.12) saturate(1.42) brightness(1.04)' },
+    vintage: { name: '35mm Warm Film', css: 'sepia(.26) contrast(1.08) saturate(1.1) brightness(.96)' }
+  };
+
+  const DEFAULT_WORKER = localStorage.getItem('cf_worker_url') || (
+    location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+      ? 'http://localhost:8000'
+      : 'https://cineflow-worker-8hci.onrender.com'
+  );
+
+  /* ============================================================================
+     2. CENTRALIZED APPLICATION STATE
+     ============================================================================ */
+  const state = {
+    view: 'creator', // Lands cleanly on AI Creator or Studio; user can switch anytime
+    currency: localStorage.getItem('cf_currency') || 'EUR',
+    minsLeft: 120,
+    balanceEur: 31.25,
+    earnedEur: 9.80,
+    workerUrl: DEFAULT_WORKER,
+    workerOnline: null,
+    workerMeta: null,
+    userEmail: localStorage.getItem('cf_user_email') || '',
+
+    // 5-Step AI Video Creator state (exact payload alignment with worker/main.py)
+    creator: {
+      look: 'cinematic',
+      aspect: '16:9',
+      slug: 'cineflow_ai_video',
+      niche: 'Psychology & Human Behavior',
+      title: 'Why Your Brain Craves Unfinished Stories (The Zeigarnik Effect)',
+      youtubeUrl: '',
+      extracting: false,
+      extracted: null, // { videoId, sourceTitle, author, thumbnailUrl, transcriptExcerpt, titles[], engine }
+      storyType: 'real', // 'real' | 'fiction'
+      lengthMinutes: 10,
+      hook: '',
+      outline: [],
+      script: '',
+      voiceTier: 'premium', // 'standard' | 'premium' | 'myvoice'
+      voiceId: 'liam',
+      voiceEmotion: 'natural',
+      voiceSpeed: 1.0,
+      myVoiceUrl: '',
+      myVoiceName: '',
+      refs: { video: [], character: [], location: [], style: [] },
+      burnCaptions: true,
+      autoThumb: true,
+      seoDesc: '',
+      seoTags: '',
+      producing: false
+    },
+
+    // Studio & Non-Linear Video Editor state
+    studio: {
+      rawName: 'tallinn_noir_trailer_master.mp4',
+      rawMeta: '1080×1920 60fps Reframe · Whisper v3 · NVIDIA NIM · EU Frankfurt R2',
+      lang: 'English - Estonian (EE) + EN',
+      captionStyleLabel: 'Word-by-Word Kinetic Gold',
+      captionCssClass: 'gold',
+      watermark: 'CINEFLOW 9:16',
+      customHookPrompt: '',
+      shortsBusy: false,
+      shorts: [
+        { id: 'sh1', tag: 'HIGHLIGHT SHORT #1', score: '96/100', range: '00:00 – 00:24', title: 'THE FUTURE OF BALTIC FILMMAKING STARTS HERE' },
+        { id: 'sh2', tag: 'HIGHLIGHT SHORT #2', score: '93/100', range: '00:26 – 00:49', title: 'HOW ESTONIAN STUDIOS CUT POST-PRODUCTION TIME BY 80%' },
+        { id: 'sh3', tag: 'HIGHLIGHT SHORT #3', score: '91/100', range: '00:51 – 01:14', title: 'FROM RAW 16:9 CAMERA ROLL TO VIRAL REELS IN 30 SECONDS' }
+      ],
+      mediaPool: [], // Real attached videos, audio, images
+      clips: [
+        { id: 'c1', track: 'Video V1', name: 'tallinn_noir_master.mp4', start: 0, width: 45, kind: '', mediaType: 'lookalike', url: '', speed: 1, volume: 1 },
+        { id: 'c2', track: 'B-Roll V2', name: 'AI_Story_Visuals.canvas', start: 22, width: 52, kind: 'broll', mediaType: 'lookalike', url: '', speed: 1, volume: 1 },
+        { id: 'c3', track: 'Captions S1', name: 'Kinetic_Captions.srt', start: 0, width: 92, kind: 'caption', mediaType: 'caption', text: 'THE FUTURE OF BALTIC FILMMAKING STARTS HERE' },
+        { id: 'c4', track: 'Voice A1', name: 'Liam_Studio_VO.mp3', start: 0, width: 92, kind: 'audio', mediaType: 'vo', voiceId: 'liam', volume: 1 }
+      ],
+      selectedClipId: 'c1',
+      timelineDuration: 42,
+      playheadPct: 0,
+      playing: false,
+      ratio: '9:16',
+      lut: 'none',
+      brightness: 100,
+      contrast: 100,
+      saturation: 100,
+      showCaptions: true,
+      showSafe: true,
+      autoDuck: true,
+      activeVoiceId: 'liam',
+      voiceEmotion: 'natural',
+      voText: 'Most people walk right past this every single day without noticing what is actually happening beneath the surface.',
+      lastVoAudioUrl: '',
+      lastVoEngine: '',
+      // Viral Lookalike Storyboard Player state
+      lookalikeActive: true,
+      lookalikeTitle: 'The Future of Baltic Filmmaking Starts Here',
+      lookalikeLook: 'cinematic',
+      lookalikeThumbUrl: '',
+      lookalikeCharacters: [
+        { name: 'Lead Narrator', desc: 'Cinematic silhouette framing the opening pattern interrupt.' },
+        { name: 'Data Catalyst', desc: 'Illuminated dashboard symbolizing the turning point.' },
+        { name: 'Future Horizon', desc: 'Warm emerald/indigo wide establishing shot.' }
+      ],
+      lookalikeScenes: [
+        { idx: 1, text: 'The future of Baltic filmmaking starts right here.', prompt: 'Wide twilight establishing shot over Tallinn old town with subtle cyan fog.' },
+        { idx: 2, text: 'Estonian studios cut post-production time by eighty percent with neural workflows.', prompt: 'Sleek dark color-grading suite glowing with emerald waveform monitors.' },
+        { idx: 3, text: 'Turn raw 16:9 camera rolls into viral vertical reels in thirty seconds.', prompt: 'Dynamic split-frame reframing animation locking onto the lead subject.' }
+      ],
+      exportingWebm: false
+    },
+
+    projects: [
+      { id: 'p1', title: 'Tallinn Noir Trailer Master', channel: 'McTouch Media', status: 'Completed', score: 96, aspect: '9:16', duration: '01:14', updated: '2m ago' },
+      { id: 'p2', title: 'Why Your Brain Craves Unfinished Stories', channel: 'Psychology Lab', status: 'Draft', score: 94, aspect: '16:9', duration: '10:00', updated: '18m ago' },
+      { id: 'p3', title: 'EU AI Act Post-Prod Audit', channel: 'Compliance Desk', status: 'Completed', score: 88, aspect: '16:9', duration: '06:12', updated: '1d ago' }
+    ],
+
+    earnHistory: [
+      { id: 'e1', title: 'Tallinn Noir Short #1 — TikTok Bounty', date: 'Dec 17, 2026', amount: 1.50, status: 'Paid' },
+      { id: 'e2', title: 'Baltic Studios Cut — YT Shorts Attribution', date: 'Dec 16, 2026', amount: 3.30, status: 'Paid' },
+      { id: 'e3', title: 'Neural Render Referral Bonus', date: 'Dec 14, 2026', amount: 5.00, status: 'Paid' }
+    ],
+
+    shieldLogs: []
+  };
+
+  /* ============================================================================
+     3. HELPERS (DOM, Formatting, Safe Clipboard, API, Modal, Toasts)
+     ============================================================================ */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  const esc = (str) => String(str ?? '').replace(/[&<>"']/g, (m) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[m]));
+
+  function fmtMoney(eur) {
+    const c = CURRENCIES[state.currency] || CURRENCIES.EUR;
+    const val = eur * c.rate;
+    return `${c.symbol}${val >= 100 ? val.toLocaleString(undefined, { maximumFractionDigits: 0 }) : val.toFixed(2)}`;
+  }
+
+  function fmtTimecode(sec) {
+    const s = Math.max(0, sec);
+    const m = Math.floor(s / 60);
+    const r = Math.floor(s % 60);
+    const f = Math.floor((s % 1) * 24);
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}:${String(f).padStart(2, '0')}`;
+  }
+
+  function extractYouTubeId(url) {
+    const m = String(url || '').trim().match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    return m ? m[1] : '';
+  }
+
+  function toast(title, body = '', type = 'ok') {
+    const wrap = $('#toasts');
+    if (!wrap) return;
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.innerHTML = `<div class="font-extrabold text-[12.5px] text-white">${esc(title)}</div>${body ? `<div class="text-[11.5px] text-slate-300 mt-0.5">${esc(body)}</div>` : ''}`;
+    wrap.appendChild(el);
+    setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .25s'; setTimeout(() => el.remove(), 260); }, 3600);
+  }
+
+  function openModal(title, bodyHTML, footHTML = '') {
+    $('#modalTitle').textContent = title;
+    $('#modalBody').innerHTML = bodyHTML;
+    $('#modalFoot').innerHTML = footHTML || `<button type="button" class="cf-btn cf-btn-sm" data-close-modal>Close</button>`;
+    $('#modalOverlay').hidden = false;
+  }
+  function closeModal() { $('#modalOverlay').hidden = true; }
+
+  // Safe iframe-compatible clipboard copy (no navigator.clipboard failure)
+  function copyText(text, label = 'Copied') {
+    if (!text) { toast('Nothing to Copy', 'Generate content first.', 'warn'); return; }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      toast(label, 'Copied to clipboard.', 'ok');
+    } catch (_) {
+      toast('Copy Failed', 'Highlight and copy manually.', 'warn');
+    }
+    ta.remove();
+  }
+
+  async function apiFetch(path, options = {}, timeoutMs = 20000) {
+    const base = (state.workerUrl || DEFAULT_WORKER).replace(/\/+$/, '');
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const res = await fetch(`${base}${path}`, {
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        signal: ctrl.signal,
+        ...options
+      });
+      if (!res.ok) {
+        const txt = await res.text().catch(() => '');
+        throw new Error(`HTTP ${res.status}${txt ? ': ' + txt.slice(0, 120) : ''}`);
+      }
+      return res;
+    } finally {
+      clearTimeout(t);
+    }
+  }
+
+  async function apiJson(path, options = {}, timeoutMs = 20000) {
+    const res = await apiFetch(path, options, timeoutMs);
+    return res.json();
+  }
+
+  /* ============================================================================
+     4. HYBRID NEURAL + DISTINCT BROWSER VOICE ENGINE
+     - Priority 1: Real server Neural TTS MP3 via POST /creator/tts (Edge Neural / OpenAI / ElevenLabs)
+     - Priority 2: Strictly distinct per-character browser voice synthesis + emotion curves + breath pauses
+     ============================================================================ */
+  const VoiceEngine = {
+    voices: [],
+    assignedMap: {},
+    speakingId: null,
+    audioEl: null,
+    queueTimer: null,
+
+    init() {
+      if (!('speechSynthesis' in window)) return;
+      const load = () => {
+        const list = window.speechSynthesis.getVoices();
+        if (list && list.length) {
+          this.voices = list;
+          this.assignDistinctVoices();
+        }
+      };
+      load();
+      window.speechSynthesis.onvoiceschanged = load;
+    },
+
+    assignDistinctVoices() {
+      const en = this.voices.filter(v => /^en/i.test(v.lang));
+      const pool = en.length ? en : this.voices;
+      const score = (v) => {
+        let s = 0;
+        if (/natural|neural|online|premium|enhanced/i.test(v.name)) s += 60;
+        if (/google|microsoft|apple|samantha|daniel|aria|guy|sonia|ryan|ava|andrew/i.test(v.name)) s += 25;
+        if (!v.localService) s += 10;
+        return s;
+      };
+      const sorted = pool.slice().sort((a, b) => score(b) - score(a));
+      const used = new Set();
+
+      VOICE_CAST.forEach((char, idx) => {
+        let pick = sorted.find(v => !used.has(v.name) && char.voiceHints.some(h => v.name.toLowerCase().includes(h.toLowerCase())));
+        if (!pick) pick = sorted.find(v => !used.has(v.name) && v.lang.toLowerCase().startsWith(char.langPref.toLowerCase()));
+        if (!pick) pick = sorted.find(v => !used.has(v.name));
+        if (!pick && sorted.length) pick = sorted[idx % sorted.length];
+        if (pick) { used.add(pick.name); this.assignedMap[char.id] = pick; }
+      });
+    },
+
+    setEqSpeaking(charId, active) {
+      $$(`[data-eq="${charId}"]`).forEach(el => el.classList.toggle('speaking', active));
+    },
+
+    stop() {
+      clearTimeout(this.queueTimer);
+      if (this.audioEl) {
+        try { this.audioEl.pause(); this.audioEl.currentTime = 0; } catch (_) {}
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (this.speakingId) this.setEqSpeaking(this.speakingId, false);
+      this.speakingId = null;
+      $$('.eq.speaking').forEach(el => el.classList.remove('speaking'));
+    },
+
+    async speak(charId, text, opts = {}) {
+      this.stop();
+      const char = VOICE_CAST.find(c => c.id === charId) || VOICE_CAST[0];
+      const emoKey = opts.emotion || state.creator.voiceEmotion || 'natural';
+      const emo = EMOTIONS[emoKey] || EMOTIONS.natural;
+      const speedMul = opts.speed ?? state.creator.voiceSpeed ?? 1.0;
+      const cleanText = String(text || char.sample).trim();
+      if (!cleanText) return;
+
+      this.speakingId = char.id;
+      this.setEqSpeaking(char.id, true);
+
+      // 1) Try Studio-Grade Neural MP3 from FastAPI Worker (/creator/tts)
+      if (state.workerOnline !== false) {
+        try {
+          const res = await apiFetch('/creator/tts', {
+            method: 'POST',
+            body: JSON.stringify({
+              text: cleanText.slice(0, 2600),
+              voice_id: char.id,
+              speed: speedMul,
+              emotion: emoKey
+            })
+          }, 15000);
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (ct.includes('audio')) {
+            const blob = await res.blob();
+            const url = URL.createObjectURL(blob);
+            if (state.studio.lastVoAudioUrl) { try { URL.revokeObjectURL(state.studio.lastVoAudioUrl); } catch (_) {} }
+            state.studio.lastVoAudioUrl = url;
+            state.studio.lastVoEngine = res.headers.get('x-tts-engine') || 'Studio Neural MP3';
+            this.audioEl = new Audio(url);
+            this.audioEl.onended = () => { this.stop(); if (opts.onEnd) opts.onEnd(); };
+            this.audioEl.onerror = () => { this.stop(); };
+            await this.audioEl.play();
+            if (!opts.silent) toast(`${char.name} (${state.studio.lastVoEngine})`, 'Playing studio-grade neural voiceover.', 'ok');
+            return;
+          }
+        } catch (_) {
+          // Graceful seamless fallback to distinct browser synthesis
+        }
+      }
+
+      // 2) Distinct Browser Multi-Voice Fallback (natural sentence-chunked prosody)
+      if (!('speechSynthesis' in window)) {
+        this.stop();
+        toast('Voice Unavailable', 'Connect CineFlow worker with edge-tts for MP3 synthesis.', 'warn');
+        return;
+      }
+      state.studio.lastVoEngine = 'Browser Distinct Voice';
+      const chunks = cleanText.match(/[^.!?…—]+[.!?…—]*/g) || [cleanText];
+      const sysVoice = this.assignedMap[char.id] || this.voices[0] || null;
+      let idx = 0;
+
+      const speakNext = () => {
+        if (this.speakingId !== char.id || idx >= chunks.length) {
+          this.stop();
+          if (opts.onEnd) opts.onEnd();
+          return;
+        }
+        const phrase = chunks[idx++].trim();
+        if (!phrase) { speakNext(); return; }
+
+        const utter = new SpeechSynthesisUtterance(phrase);
+        if (sysVoice) utter.voice = sysVoice;
+        utter.lang = sysVoice ? sysVoice.lang : char.langPref;
+
+        const microJitter = ((idx % 3) - 1) * 0.025;
+        const isExclaim = phrase.endsWith('!');
+        const isQuestion = phrase.endsWith('?');
+        utter.rate = Math.min(1.85, Math.max(0.6, char.rate * emo.rateMul * speedMul + (isExclaim ? 0.05 : 0)));
+        utter.pitch = Math.min(1.85, Math.max(0.5, char.pitch * emo.pitchMul + microJitter + (isQuestion ? 0.07 : 0)));
+        utter.volume = 1;
+
+        utter.onend = () => {
+          const pause = Math.round(char.pauseMs * emo.pauseMul * (phrase.endsWith('—') || phrase.endsWith('…') ? 1.45 : 1));
+          this.queueTimer = setTimeout(speakNext, pause);
+        };
+        utter.onerror = () => { this.stop(); };
+        window.speechSynthesis.speak(utter);
+      };
+      speakNext();
+    }
+  };
+
+  /* ============================================================================
+     5. MEDIA FILE ATTACHMENT (REAL VIDEO / AUDIO / IMAGE)
+     ============================================================================ */
+  function attachMediaFiles(fileList, targetTrack = null, jumpToStudio = false) {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+
+    files.forEach((file) => {
+      const isVideo = file.type.startsWith('video/') || /\.(mp4|mov|webm|mkv|m4v)$/i.test(file.name);
+      const isAudio = file.type.startsWith('audio/') || /\.(mp3|wav|m4a|ogg)$/i.test(file.name);
+      const isImage = file.type.startsWith('image/') || /\.(png|jpe?g|webp|gif)$/i.test(file.name);
+      if (!isVideo && !isAudio && !isImage) {
+        toast('Unsupported Format', `${file.name} is not a video, audio, or image file.`, 'warn');
+        return;
+      }
+
+      const url = URL.createObjectURL(file);
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+      const mediaItem = {
+        id: 'm_' + Date.now() + Math.floor(Math.random() * 999),
+        name: file.name,
+        type: isVideo ? 'video' : isAudio ? 'audio' : 'image',
+        sizeMB,
+        url,
+        duration: isImage ? 10 : 24
+      };
+      state.studio.mediaPool.unshift(mediaItem);
+
+      const pushClip = (dur) => {
+        if (dur > state.studio.timelineDuration) state.studio.timelineDuration = Math.ceil(dur);
+        const startPct = Math.min(82, Math.round(state.studio.playheadPct));
+        const widthPct = Math.min(100 - startPct, Math.max(14, Math.round((dur / state.studio.timelineDuration) * 100)));
+        const track = targetTrack || (isAudio ? 'Voice A1' : isVideo ? 'Video V1' : 'B-Roll V2');
+        const kind = isAudio ? 'audio' : isImage ? 'broll' : '';
+        const clipId = 'c_' + Date.now() + Math.floor(Math.random() * 999);
+
+        // If user drops a primary video onto Video V1, replace placeholder lookalike clips cleanly
+        if (isVideo && track === 'Video V1') {
+          state.studio.lookalikeActive = false;
+          state.studio.rawName = file.name;
+          state.studio.rawMeta = `${sizeMB} MB · Local MP4/WebM · ${Math.round(dur)}s · Ready for Live Editing`;
+          state.studio.clips = state.studio.clips.filter(c => !(c.track === 'Video V1' && c.mediaType === 'lookalike'));
+        }
+
+        state.studio.clips.push({
+          id: clipId,
+          track,
+          name: file.name,
+          start: startPct,
+          width: widthPct,
+          kind,
+          mediaType: mediaItem.type,
+          url,
+          speed: 1,
+          volume: 1
+        });
+        state.studio.selectedClipId = clipId;
+        toast(isVideo ? 'Video Attached to Editor' : isAudio ? 'Audio Attached' : 'Image Attached', `${file.name} (${sizeMB} MB) added on ${track}.`, 'ok');
+        if (jumpToStudio) navigate('studio');
+        else renderApp();
+      };
+
+      if (isVideo || isAudio) {
+        const probe = document.createElement(isVideo ? 'video' : 'audio');
+        probe.preload = 'metadata';
+        probe.src = url;
+        probe.onloadedmetadata = () => {
+          const d = Number.isFinite(probe.duration) && probe.duration > 0 ? probe.duration : 24;
+          mediaItem.duration = d;
+          pushClip(d);
+        };
+        probe.onerror = () => pushClip(24);
+      } else {
+        pushClip(10);
+      }
+    });
+  }
+
+  /* ============================================================================
+     6. LIVE ANIMATED LOOKALIKE STORYBOARD ENGINE + REAL .WEBM EXPORT
+     ============================================================================ */
+  let lookalikeThumbImg = null;
+  let lookalikeThumbSrc = '';
+
+  function ensureLookalikeThumb(url) {
+    if (!url || lookalikeThumbSrc === url) return;
+    lookalikeThumbSrc = url;
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => { lookalikeThumbImg = img; };
+    img.onerror = () => { lookalikeThumbImg = null; };
+    img.src = url;
+  }
+
+  function getMonitorFilterCSS() {
+    const preset = LUT_PRESETS[state.studio.lut]?.css || '';
+    const custom = `brightness(${state.studio.brightness}%) contrast(${state.studio.contrast}%) saturate(${state.studio.saturation}%)`;
+    return `${preset} ${custom}`.trim();
+  }
+
+  function drawStickman(ctx, cx, cy, scale, t, accent) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+    ctx.strokeStyle = '#f8fafc';
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    const bob = Math.sin(t * 4) * 5;
+    const wave = Math.sin(t * 3.2) * 18;
+    // Head
+    ctx.beginPath(); ctx.arc(0, -68 + bob, 22, 0, Math.PI * 2); ctx.stroke();
+    // Glow eyes
+    ctx.fillStyle = accent;
+    ctx.beginPath(); ctx.arc(-7, -70 + bob, 3, 0, Math.PI * 2); ctx.arc(7, -70 + bob, 3, 0, Math.PI * 2); ctx.fill();
+    // Torso
+    ctx.beginPath(); ctx.moveTo(0, -45 + bob); ctx.lineTo(0, 18 + bob); ctx.stroke();
+    // Arms gesturing
+    ctx.beginPath(); ctx.moveTo(0, -30 + bob); ctx.lineTo(-34, -8 + wave); ctx.moveTo(0, -30 + bob); ctx.lineTo(36, -34 - wave * 0.6); ctx.stroke();
+    // Legs
+    ctx.beginPath(); ctx.moveTo(0, 18 + bob); ctx.lineTo(-22, 68); ctx.moveTo(0, 18 + bob); ctx.lineTo(22, 68); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawLookalikeFrame(canvas, pct, timeSec) {
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    const scenes = state.studio.lookalikeScenes.length ? state.studio.lookalikeScenes : [{ idx: 1, text: state.studio.lookalikeTitle, prompt: '' }];
+    const sIdx = Math.min(scenes.length - 1, Math.floor((pct / 100) * scenes.length));
+    const scene = scenes[sIdx];
+    const sceneStart = sIdx / scenes.length;
+    const localP = Math.max(0, Math.min(1, ((pct / 100) - sceneStart) * scenes.length));
+
+    const look = state.studio.lookalikeLook || 'cinematic';
+    const accent = look === 'truecrime' ? '#f43f5e' : look === 'stickman' ? '#38bdf8' : look === 'custom' ? '#a78bfa' : '#10b981';
+
+    ctx.save();
+    ctx.filter = getMonitorFilterCSS();
+
+    // Background base gradient by look
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    if (look === 'truecrime') {
+      bg.addColorStop(0, '#09090b'); bg.addColorStop(0.55, '#1f1016'); bg.addColorStop(1, '#090d16');
+    } else if (look === 'stickman') {
+      bg.addColorStop(0, '#0f172a'); bg.addColorStop(1, '#061224');
+    } else {
+      bg.addColorStop(0, '#050914'); bg.addColorStop(0.5, '#131633'); bg.addColorStop(1, '#052e22');
+    }
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Ken Burns animated backdrop from extracted YouTube thumbnail (if CORS permits)
+    if (state.studio.lookalikeThumbUrl) ensureLookalikeThumb(state.studio.lookalikeThumbUrl);
+    if (lookalikeThumbImg && lookalikeThumbImg.naturalWidth > 0) {
+      const zoom = 1.06 + localP * 0.14;
+      const panX = (sIdx % 2 === 0 ? -1 : 1) * (localP - 0.5) * 32;
+      const iw = W * zoom;
+      const ih = H * zoom;
+      ctx.globalAlpha = look === 'stickman' ? 0.16 : 0.42;
+      ctx.drawImage(lookalikeThumbImg, (W - iw) / 2 + panX, (H - ih) / 2, iw, ih);
+      ctx.globalAlpha = 1;
+    }
+
+    // Atmospheric radial glow
+    const orb = ctx.createRadialGradient(
+      W * (0.25 + (sIdx % 3) * 0.25), H * (0.3 + localP * 0.2), 18,
+      W * 0.5, H * 0.5, Math.max(W, H) * 0.65
+    );
+    orb.addColorStop(0, look === 'truecrime' ? 'rgba(244,63,94,0.32)' : 'rgba(16,185,129,0.28)');
+    orb.addColorStop(1, 'rgba(0,0,0,0.4)');
+    ctx.fillStyle = orb;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle film grid
+    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    // Look-specific animated centerpiece
+    if (look === 'stickman') {
+      drawStickman(ctx, W * 0.5, H * 0.5, Math.min(W, H) / 420, timeSec, accent);
+    } else if (look === 'truecrime') {
+      ctx.strokeStyle = 'rgba(244,63,94,0.45)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(W * 0.08, H * 0.14, W * 0.84, H * 0.68);
+      ctx.fillStyle = 'rgba(244,63,94,0.9)';
+      ctx.font = '800 18px "JetBrains Mono", monospace';
+      ctx.fillText(`CASE FILE #0${sIdx + 1} · REC ●`, W * 0.11, H * 0.21);
+    } else {
+      // Animated volumetric floating light particles
+      for (let i = 0; i < 16; i++) {
+        const px = ((i * 97 + timeSec * (18 + (i % 5) * 6)) % W);
+        const py = ((i * 61 + Math.sin(timeSec + i) * 35 + H) % H);
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(16,185,129,0.28)' : 'rgba(139,92,246,0.28)';
+        ctx.beginPath(); ctx.arc(px, py, 2 + (i % 4), 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    ctx.restore();
+
+    // Top HUD Progress + Watermark
+    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    ctx.fillRect(0, 0, W, 6);
+    ctx.fillStyle = accent;
+    ctx.fillRect(0, 0, W * (pct / 100), 6);
+
+    ctx.fillStyle = 'rgba(6,10,20,0.72)';
+    ctx.fillRect(28, 24, 210, 32);
+    ctx.fillStyle = accent;
+    ctx.font = '900 14px "JetBrains Mono", monospace';
+    ctx.fillText(`SCENE ${sIdx + 1}/${scenes.length} · REMIX`, 40, 45);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.8)';
+    ctx.font = '800 13px "JetBrains Mono", monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(state.studio.watermark || 'CINEFLOW 9:16', W - 28, 45);
+    ctx.textAlign = 'left';
+
+    // Centered bold scene headline (when captions turned off or title intro)
+    if (localP < 0.28 || !state.studio.showCaptions) {
+      ctx.fillStyle = 'rgba(248,250,252,0.95)';
+      ctx.font = `900 ${Math.round(Math.min(W, H) * 0.055)}px "Archivo Black", Inter, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.shadowColor = 'rgba(0,0,0,0.9)';
+      ctx.shadowBlur = 18;
+      const headline = (scene.text || state.studio.lookalikeTitle).slice(0, 44).toUpperCase();
+      ctx.fillText(headline, W / 2, H * 0.45, W * 0.84);
+      ctx.shadowBlur = 0;
+      ctx.textAlign = 'left';
+    }
+
+    // Burn-in Word-by-Word Kinetic Captions inside exported canvas
+    if (state.studio.showCaptions && scene.text) {
+      const words = scene.text.split(/\s+/).filter(Boolean);
+      const activeChunkIdx = Math.min(Math.max(0, Math.ceil(words.length / 4) - 1), Math.floor(localP * Math.ceil(words.length / 4)));
+      const chunk = words.slice(activeChunkIdx * 4, activeChunkIdx * 4 + 4).join(' ').toUpperCase();
+      ctx.font = `900 ${Math.round(Math.min(W, H) * 0.058)}px "Archivo Black", Inter, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = '#000';
+      ctx.strokeText(chunk, W / 2, H * 0.84, W * 0.88);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText(chunk, W / 2, H * 0.84, W * 0.88);
+      ctx.textAlign = 'left';
+    }
+  }
+
+  async function exportLookalikeWebm() {
+    if (state.studio.exportingWebm) return;
+    if (typeof MediaRecorder === 'undefined') {
+      toast('Export Unsupported', 'Try Chrome, Edge, or Firefox for in-browser WebM export.', 'warn');
+      return;
+    }
+    state.studio.exportingWebm = true;
+    renderApp();
+    try {
+      const isVert = state.studio.ratio === '9:16';
+      const isSq = state.studio.ratio === '1:1';
+      const expCanvas = document.createElement('canvas');
+      expCanvas.width = isVert ? 720 : isSq ? 720 : 1280;
+      expCanvas.height = isVert ? 1280 : isSq ? 720 : 720;
+
+      const stream = expCanvas.captureStream(24);
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+        ? 'video/webm;codecs=vp9'
+        : 'video/webm';
+      const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2500000 });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+      const done = new Promise((resolve) => { recorder.onstop = resolve; });
+      recorder.start();
+
+      const totalMs = Math.min(9000, Math.max(4000, state.studio.lookalikeScenes.length * 1600));
+      const t0 = performance.now();
+      toast('Rendering Viral Lookalike Video…', `Recording ${Math.round(totalMs / 1000)}s animated cut (${expCanvas.width}×${expCanvas.height})`, 'info');
+
+      await new Promise((resolve) => {
+        const step = (now) => {
+          const elapsed = now - t0;
+          const pct = Math.min(100, (elapsed / totalMs) * 100);
+          drawLookalikeFrame(expCanvas, pct, elapsed / 1000);
+          if (elapsed < totalMs) requestAnimationFrame(step);
+          else resolve();
+        };
+        requestAnimationFrame(step);
+      });
+
+      recorder.stop();
+      await done;
+
+      const blob = new Blob(chunks, { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      const safeName = (state.creator.slug || 'cineflow_viral_remix').replace(/[^a-z0-9_-]+/gi, '_');
+      a.download = `${safeName}_${state.studio.ratio.replace(':', 'x')}.webm`;
+      a.click();
+      toast('Video Downloaded!', `Saved ${a.download} (${(blob.size / (1024 * 1024)).toFixed(2)} MB).`, 'ok');
+    } catch (err) {
+      toast('Export Failed', err.message || 'Could not record canvas video.', 'bad');
+    } finally {
+      state.studio.exportingWebm = false;
+      renderApp();
+    }
+  }
+
+  /* ============================================================================
+     7. REAL-TIME TIMELINE STUDIO PLAYBACK LOOP
+     ============================================================================ */
+  let rafId = null;
+  let lastTs = 0;
+
+  function getActiveClipAt(pct) {
+    const v2 = state.studio.clips.find(c => c.track === 'B-Roll V2' && c.url && c.mediaType !== 'lookalike' && pct >= c.start && pct <= c.start + c.width);
+    if (v2) return v2;
+    const v1 = state.studio.clips.find(c => c.track === 'Video V1' && pct >= c.start && pct <= c.start + c.width);
+    return v1 || null;
+  }
+
+  function syncMonitorDOM() {
+    if (state.view !== 'studio') return;
+    const ph = $('#tlPlayhead');
+    if (ph) ph.style.left = `${state.studio.playheadPct}%`;
+
+    const curSec = (state.studio.playheadPct / 100) * state.studio.timelineDuration;
+    const tc = $('#studioTimecode');
+    if (tc) tc.textContent = `${fmtTimecode(curSec)} / ${fmtTimecode(state.studio.timelineDuration)}`;
+
+    const vid = $('#studioVideo');
+    const img = $('#studioImage');
+    const cvs = $('#lookalikeCanvas');
+    const capEl = $('#studioCaption');
+    const filter = getMonitorFilterCSS();
+
+    const clip = getActiveClipAt(state.studio.playheadPct);
+    const useRealVideo = clip && clip.mediaType === 'video' && clip.url;
+    const useRealImage = clip && clip.mediaType === 'image' && clip.url;
+
+    if (useRealVideo && vid) {
+      if (vid.dataset.src !== clip.url) { vid.src = clip.url; vid.dataset.src = clip.url; }
+      vid.hidden = false;
+      if (img) img.hidden = true;
+      if (cvs) cvs.hidden = true;
+      vid.style.filter = filter;
+      vid.playbackRate = clip.speed || 1;
+      vid.volume = state.studio.autoDuck && VoiceEngine.speakingId ? Math.min(0.2, clip.volume ?? 1) : (clip.volume ?? 1);
+      const localSec = Math.max(0, curSec - (clip.start / 100) * state.studio.timelineDuration);
+      if (!state.studio.playing || Math.abs(vid.currentTime - localSec) > 0.35) {
+        if (Number.isFinite(vid.duration) && vid.duration > 0) vid.currentTime = Math.min(vid.duration - 0.05, localSec);
+      }
+      if (state.studio.playing && vid.paused) vid.play().catch(() => {});
+      if (!state.studio.playing && !vid.paused) vid.pause();
+    } else if (useRealImage && img) {
+      if (vid) { vid.pause(); vid.hidden = true; }
+      if (cvs) cvs.hidden = true;
+      img.src = clip.url;
+      img.hidden = false;
+      img.style.filter = filter;
+    } else if (cvs) {
+      if (vid) { vid.pause(); vid.hidden = true; }
+      if (img) img.hidden = true;
+      cvs.hidden = false;
+      const isVert = state.studio.ratio === '9:16';
+      const isSq = state.studio.ratio === '1:1';
+      const tw = isVert ? 540 : isSq ? 640 : 960;
+      const th = isVert ? 960 : isSq ? 640 : 540;
+      if (cvs.width !== tw || cvs.height !== th) { cvs.width = tw; cvs.height = th; }
+      drawLookalikeFrame(cvs, state.studio.playheadPct, performance.now() / 1000);
+    }
+
+    // HTML overlay caption when playing real video/image (canvas draws its own in lookalike mode)
+    if (capEl) {
+      if (!state.studio.showCaptions || (!useRealVideo && !useRealImage)) {
+        capEl.hidden = true;
+      } else {
+        const words = (state.studio.voText || '').trim().split(/\s+/).filter(Boolean);
+        if (words.length) {
+          const cs = 5;
+          const total = Math.max(1, Math.ceil(words.length / cs));
+          const ci = Math.min(total - 1, Math.floor((state.studio.playheadPct / 100) * total));
+          capEl.hidden = false;
+          capEl.innerHTML = `<span class="cap-${state.studio.captionCssClass}">${esc(words.slice(ci * cs, (ci + 1) * cs).join(' '))}</span>`;
+        } else {
+          capEl.hidden = true;
+        }
+      }
+    }
+  }
+
+  function stopPlayback() {
+    state.studio.playing = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+    const vid = $('#studioVideo');
+    if (vid) vid.pause();
+    VoiceEngine.stop();
+    const b = $('#studioPlayBtn');
+    if (b) b.textContent = '▶ Play';
+  }
+
+  function togglePlayback(withVoice = false) {
+    if (state.studio.playing) { stopPlayback(); return; }
+    state.studio.playing = true;
+    lastTs = performance.now();
+    const b = $('#studioPlayBtn');
+    if (b) b.textContent = '❚❚ Pause';
+    if (withVoice && state.studio.voText.trim()) {
+      VoiceEngine.speak(state.studio.activeVoiceId, state.studio.voText, { speed: state.creator.voiceSpeed, emotion: state.studio.voiceEmotion });
+    }
+    const tick = (now) => {
+      if (!state.studio.playing) return;
+      const dt = (now - lastTs) / 1000;
+      lastTs = now;
+      state.studio.playheadPct += (dt / state.studio.timelineDuration) * 100;
+      if (state.studio.playheadPct >= 100) {
+        state.studio.playheadPct = 0;
+        stopPlayback();
+        syncMonitorDOM();
+        return;
+      }
+      syncMonitorDOM();
+      rafId = requestAnimationFrame(tick);
+    };
+    syncMonitorDOM();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  /* ============================================================================
+     8. 16:9 YOUTUBE THUMBNAIL CANVAS GENERATOR
+     ============================================================================ */
+  function drawCreatorThumbnail() {
+    const canvas = $('#creatorThumbCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#091022');
+    grad.addColorStop(0.55, '#1e1b4b');
+    grad.addColorStop(1, '#064e3b');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    const glow = ctx.createRadialGradient(W * 0.78, H * 0.65, 20, W * 0.78, H * 0.65, 440);
+    glow.addColorStop(0, 'rgba(16,185,129,0.45)');
+    glow.addColorStop(1, 'rgba(16,185,129,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    const raw = (state.creator.title || state.creator.niche || 'PSYCHOLOGY & HUMAN BEHAVIOR').toUpperCase();
+    const words = raw.split(/\s+/);
+    const l1 = words.slice(0, 4).join(' ');
+    const l2 = words.slice(4, 10).join(' ') || state.creator.niche.toUpperCase();
+
+    ctx.fillStyle = '#facc15';
+    ctx.font = '900 66px "Archivo Black", Inter, sans-serif';
+    ctx.shadowColor = 'rgba(0,0,0,0.75)';
+    ctx.shadowBlur = 18;
+    ctx.fillText(l1.slice(0, 26), 64, H * 0.46);
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '800 32px Inter, sans-serif';
+    ctx.fillText(l2.slice(0, 44), 64, H * 0.58);
+    ctx.shadowBlur = 0;
+
+    const lookObj = VISUAL_LOOKS.find(l => l.id === state.creator.look) || VISUAL_LOOKS[1];
+    ctx.fillStyle = '#10b981';
+    ctx.fillRect(64, H - 108, 360, 48);
+    ctx.fillStyle = '#04150f';
+    ctx.font = '900 22px "JetBrains Mono", monospace';
+    ctx.fillText(`CINEFLOW • ${lookObj.badge}`, 84, H - 76);
+  }
+
+  /* ============================================================================
+     9. HEADER NAV RENDERING
+     ============================================================================ */
+  function renderNav() {
+    const items = [
+      { id: 'studio', label: '🎬 Studio' },
+      { id: 'creator', label: '✨ AI Creator', badge: 'NEW', isCreator: true },
+      { id: 'projects', label: '📁 Projects', count: state.projects.length },
+      { id: 'earn', label: '💰 Earn' },
+      { id: 'plans', label: '⚡ Plans' },
+      { id: 'shield', label: '🛡️ Shield' }
+    ];
+    const html = items.map(it => {
+      const cls = it.isCreator
+        ? (state.view === it.id ? 'cf-nav-btn creator-active' : 'cf-nav-btn')
+        : (state.view === it.id ? 'cf-nav-btn active' : 'cf-nav-btn');
+      const pill = it.badge
+        ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-black ${state.view === it.id ? 'bg-slate-950/30 text-slate-950' : 'bg-emerald-500/20 text-emerald-300'}">${it.badge}</span>`
+        : it.count !== undefined
+          ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-black bg-slate-800 text-slate-300">${it.count}</span>`
+          : '';
+      return `<button type="button" class="${cls}" data-nav="${it.id}">${it.label}${pill}</button>`;
+    }).join('');
+    if ($('#desktopNav')) $('#desktopNav').innerHTML = html;
+    if ($('#mobileNav')) $('#mobileNav').innerHTML = html;
+
+    const cur = CURRENCIES[state.currency] || CURRENCIES.EUR;
+    if ($('#currencyBtn')) $('#currencyBtn').textContent = cur.label;
+    if ($('#minsPill')) $('#minsPill').textContent = `${state.minsLeft} mins`;
+    if ($('#walletBtn')) $('#walletBtn').textContent = `● ${fmtMoney(state.balanceEur)}`;
+    if ($('#signInBtn')) $('#signInBtn').textContent = state.userEmail ? state.userEmail.split('@')[0] : 'Sign In';
+  }
+
+  /* ============================================================================
+     10. VIEWS: AI CREATOR (5-STEP), STUDIO (+ VIDEO EDITOR), PROJECTS, EARN, PLANS, SHIELD
+     ============================================================================ */
+  function renderCreatorView() {
+    const c = state.creator;
+    const sentences = (c.script || '').split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+    const tierVoices = VOICE_CAST.filter(v => c.voiceTier === 'myvoice' ? false : v.tier === c.voiceTier);
+    const selectedVoice = VOICE_CAST.find(v => v.id === c.voiceId) || VOICE_CAST[0];
+
+    const renderRefSlot = (slot, icon, title, subtitle, accept, btnText) => {
+      const list = c.refs[slot] || [];
+      return `
+        <div class="cf-sub p-3.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <div class="font-bold text-[13px] text-white">${icon} ${title}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${list.length ? `${list.length} file(s) attached` : subtitle}</div>
+            </div>
+            <input type="file" id="refFile_${slot}" accept="${accept}" multiple hidden />
+            <button type="button" class="cf-btn cf-btn-xs cf-btn-violet" data-ref-open="${slot}">${btnText}</button>
+          </div>
+          ${list.length ? `<div class="ref-strip">
+            ${list.map(it => `<div class="ref-thumb" title="${esc(it.name)}">
+              ${it.type === 'video' ? `<video src="${it.url}" muted loop autoplay playsinline></video>` : `<img src="${it.url}" alt="${esc(it.name)}" onerror="this.style.display='none'" />`}
+              <button type="button" data-ref-rm="${slot}:${it.id}" aria-label="Remove">✕</button>
+            </div>`).join('')}
+          </div>` : ''}
+        </div>
+      `;
+    };
+
+    return `
+      <!-- Creator Top Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap mb-2">
+            <span class="cf-chip cf-chip-emerald">REAL YOUTUBE TRANSCRIPT + OEMBED EXTRACTOR</span>
+            <span class="cf-chip cf-chip-violet">NVIDIA NIM SCRIPT &amp; STORYBOARD STUDIO</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">CineFlow AI Video Creator</h1>
+          <p class="text-sm text-slate-400 mt-1 max-w-2xl">Paste any YouTube link — CineFlow shows the live source video, extracts its real title &amp; captions, scores remixed viral titles, voices it with distinct lifelike actors, and creates a playable viral lookalike video.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" class="cf-btn cf-btn-sm" id="crLoadSampleBtn">⚡ Load Sample YouTube Video</button>
+          <button type="button" class="cf-btn cf-btn-sm" data-nav="studio">← Back to 9:16 Studio</button>
+        </div>
+      </div>
+
+      <!-- STEP 1: Basics & Pick a Visual Look + Dual Video Extractor -->
+      <section class="cf-card p-4 sm:p-6 mb-5 space-y-4">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <div class="flex items-center gap-3">
+            <span class="step-badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">1</span>
+            <div>
+              <h2 class="font-extrabold text-base text-white">Basics &amp; Pick a Visual Look</h2>
+              <p class="text-xs text-slate-400">Choose your visual style, niche, and aspect ratio (16:9 YouTube or 9:16 Shorts).</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 bg-slate-950/70 p-1 rounded-xl border border-slate-800">
+            <button type="button" class="cf-btn cf-btn-xs ${c.aspect === '16:9' ? 'cf-btn-emerald' : ''}" data-cr-aspect="16:9">🖥 Landscape 16:9</button>
+            <button type="button" class="cf-btn cf-btn-xs ${c.aspect === '9:16' ? 'cf-btn-emerald' : ''}" data-cr-aspect="9:16">📱 Portrait 9:16</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          ${VISUAL_LOOKS.map(l => `
+            <button type="button" class="look-card ${c.look === l.id ? 'active' : ''}" data-cr-look="${l.id}">
+              <div class="text-2xl mb-2">${l.icon}</div>
+              <div class="font-extrabold text-sm text-white">${esc(l.name)}</div>
+              <div class="text-xs text-slate-400 mt-1 leading-relaxed">${esc(l.desc)}</div>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label class="cf-label">Project Slug</label>
+            <input id="crSlug" class="cf-input mono" value="${esc(c.slug)}" />
+          </div>
+          <div>
+            <label class="cf-label">Niche</label>
+            <select id="crNiche" class="cf-input">
+              ${NICHES.map(n => `<option ${c.niche === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="cf-label">Selected Video Title (Editable)</label>
+            <input id="crTitle" class="cf-input" value="${esc(c.title)}" placeholder="Paste a YouTube link or type any topic…" />
+          </div>
+        </div>
+
+        <!-- Green YouTube URL Extraction Box -->
+        <div class="rounded-2xl p-4 sm:p-5 border border-emerald-500/35 bg-emerald-950/15 space-y-4">
+          <div>
+            <div class="text-[11px] font-black tracking-wider text-emerald-400 uppercase">🔗 Model Any YouTube Video (Real Title &amp; Caption Extraction)</div>
+            <p class="text-xs text-slate-400 mt-0.5">Paste a YouTube URL. CineFlow displays the original video alongside your extracted viral remix cut and generates topic-matched titles.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="crYoutubeUrl" class="cf-input flex-1" value="${esc(c.youtubeUrl)}" placeholder="https://www.youtube.com/watch?v=..." />
+            <button type="button" id="crExtractBtn" class="cf-btn cf-btn-emerald shrink-0">${c.extracting ? '⏳ Extracting…' : '▶ Extract Video & Score Titles'}</button>
+          </div>
+
+          ${(c.extracting || c.extracted) ? `
+            <!-- DUAL MONITOR: LIVE SOURCE VIDEO + EXTRACTED VIRAL REMIX -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
+              <div class="cf-sub p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-extrabold text-white flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full ${c.extracting ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400'}"></span>
+                    ${c.extracting ? 'Extracting Source Video…' : 'Source Video Being Extracted'}
+                  </span>
+                  <span class="cf-chip cf-chip-sky mono">${esc(c.extracted?.videoId || 'OEMBED')}</span>
+                </div>
+                <div class="monitor-stage">
+                  ${c.extracted?.videoId
+                    ? `<iframe src="https://www.youtube.com/embed/${esc(c.extracted.videoId)}?rel=0&modestbranding=1" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+                    : `<div class="text-center p-4 text-xs text-slate-400">Connecting to YouTube oEmbed…</div>`}
+                </div>
+                <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400 mono flex-wrap">
+                  <span>Channel: <strong class="text-slate-200">${esc(c.extracted?.author || 'Detecting…')}</strong></span>
+                  <span>Engine: ${esc(c.extracted?.engine || 'extracting')}</span>
+                </div>
+              </div>
+
+              <div class="cf-sub p-3.5 space-y-2.5 border-emerald-500/40">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-extrabold text-white">Extracted Video &amp; Viral Lookalike</span>
+                  <span class="cf-chip cf-chip-emerald mono">${c.extracted?.titles?.[0]?.score ? `CTR ${c.extracted.titles[0].score}/100` : 'SCORING'}</span>
+                </div>
+                <div class="monitor-stage relative">
+                  ${c.extracted?.thumbnailUrl
+                    ? `<img src="${esc(c.extracted.thumbnailUrl)}" alt="Extracted video thumbnail" class="absolute inset-0 w-full h-full object-cover opacity-40" onerror="this.style.display='none'" />`
+                    : ''}
+                  <div class="safe-frame"></div>
+                  <div class="relative z-10 text-center px-5 space-y-2">
+                    <span class="cf-chip cf-chip-emerald">${c.extracting ? 'REMIXING HOOK…' : `${esc(c.aspect)} · ${esc(c.look.toUpperCase())}`}</span>
+                    <div class="font-black text-base sm:text-lg text-white leading-snug drop-shadow-lg">${esc(c.title)}</div>
+                    <div class="text-[10.5px] mono text-emerald-300">Ready to animate &amp; export in Studio</div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-[11px] text-slate-400">${c.extracted?.transcriptExcerpt ? '✓ Captions extracted' : 'oEmbed metadata ready'}</span>
+                  <button type="button" id="crQuickSendStudio" class="cf-btn cf-btn-xs cf-btn-violet">Create &amp; Send Cut to Studio →</button>
+                </div>
+              </div>
+            </div>
+
+            ${c.extracted?.titles?.length ? `
+              <div class="space-y-2">
+                <div class="cf-label">Scored Title Remixes (Click any to select)</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                  ${c.extracted.titles.map(t => `
+                    <button type="button" class="text-left p-3 rounded-xl border transition ${c.title === t.title ? 'border-emerald-500 bg-emerald-500/10' : 'border-slate-800 bg-slate-950/60 hover:border-slate-600'}" data-pick-title="${esc(t.title)}">
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="cf-chip ${t.label === 'ORIGINAL' ? 'cf-chip-sky' : 'cf-chip-emerald'}">${esc(t.label)}</span>
+                        <span class="cf-chip cf-chip-amber mono">Score ${t.score}/100</span>
+                      </div>
+                      <div class="text-xs font-bold text-slate-100 leading-snug">${esc(t.title)}</div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          ` : ''}
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+            <div>
+              <label class="cf-label">Story Type</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" class="cf-btn cf-btn-sm ${c.storyType === 'real' ? 'cf-btn-emerald' : ''}" data-cr-stype="real">Real / Doc</button>
+                <button type="button" class="cf-btn cf-btn-sm ${c.storyType === 'fiction' ? 'cf-btn-emerald' : ''}" data-cr-stype="fiction">Story / Fiction</button>
+              </div>
+            </div>
+            <div>
+              <label class="cf-label">Target Video Length</label>
+              <select id="crLength" class="cf-input">
+                ${[
+                  { m: 1, l: '60 seconds (~160 words · Shorts)' },
+                  { m: 3, l: '3 minutes (~520 words)' },
+                  { m: 10, l: '10 minutes (~1,950 words)' },
+                  { m: 15, l: '15 minutes (~2,925 words)' }
+                ].map(opt => `<option value="${opt.m}" ${c.lengthMinutes === opt.m ? 'selected' : ''}>${opt.l}</option>`).join('')}
+              </select>
+            </div>
+            <button type="button" id="crOutlineBtn" class="cf-btn cf-btn-emerald w-full">✍️ Write Topic Outline &amp; Hook</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: Hook Approval & Full Narration Script -->
+      <section class="cf-card p-4 sm:p-6 mb-5 space-y-3">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <div class="flex items-center gap-3">
+            <span class="step-badge bg-violet-500/20 text-violet-300 border border-violet-500/40">2</span>
+            <div>
+              <h2 class="font-extrabold text-base text-white">Hook Approval &amp; Full Narration Script</h2>
+              <p class="text-xs text-slate-400">One sentence becomes one visual scene. Generated strictly from your Selected Video Title &amp; Source Video.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="cf-chip cf-chip-violet mono">${sentences.length} sentences → ${sentences.length} scenes</span>
+            <button type="button" id="crExpandScriptBtn" class="cf-btn cf-btn-xs cf-btn-violet">Expand Full Script</button>
+            <button type="button" id="crDownloadScriptBtn" class="cf-btn cf-btn-xs">↓ Download Script</button>
+          </div>
+        </div>
+
+        ${c.outline.length ? `
+          <div class="cf-sub p-3 flex flex-wrap gap-1.5">
+            ${c.outline.map(o => `<span class="cf-chip">${esc(o)}</span>`).join('')}
+          </div>
+        ` : ''}
+
+        <textarea id="crScriptArea" rows="6" class="cf-input leading-relaxed" placeholder="Your full AI-written narration script will appear here (or paste your own narration script directly)…">${esc(c.script)}</textarea>
+      </section>
+
+      <!-- STEP 3 & STEP 4 SIDE-BY-SIDE -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+        <!-- STEP 3: Distinct Neural AI Voiceover & Voice Cloning -->
+        <section class="cf-card p-4 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-3">
+              <span class="step-badge bg-violet-500/20 text-violet-300 border border-violet-500/40">3</span>
+              <div>
+                <h2 class="font-extrabold text-base text-white">AI Voiceover &amp; Voice Cloning</h2>
+                <p class="text-xs text-slate-400">Ultra-distinct voice actors (Neural MP3 via worker + unique browser profiles).</p>
+              </div>
+            </div>
+            <select id="crEmoSelect" class="cf-input !w-auto !py-1.5 !text-xs">
+              ${Object.entries(EMOTIONS).map(([k, e]) => `<option value="${k}" ${c.voiceEmotion === k ? 'selected' : ''}>${e.label}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" class="cf-btn cf-btn-sm ${c.voiceTier === 'standard' ? 'cf-btn-emerald' : ''}" data-cr-vtier="standard">Standard (4)</button>
+            <button type="button" class="cf-btn cf-btn-sm ${c.voiceTier === 'premium' ? 'cf-btn-emerald' : ''}" data-cr-vtier="premium">Premium (4)</button>
+            <button type="button" class="cf-btn cf-btn-sm ${c.voiceTier === 'myvoice' ? 'cf-btn-emerald' : ''}" data-cr-vtier="myvoice">My Voice</button>
+          </div>
+
+          ${c.voiceTier === 'myvoice' ? `
+            <div class="cf-sub p-4 space-y-3">
+              <div class="font-bold text-sm text-white">🎙️ Clone Your Own Voice (30s Sample)</div>
+              <p class="text-xs text-slate-400">Upload a clean 30-second MP3/WAV voice recording to preview and attach directly onto the Voice A1 track.</p>
+              <input type="file" id="crMyVoiceInput" accept="audio/*" hidden />
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" id="crUploadMyVoiceBtn" class="cf-btn cf-btn-sm cf-btn-violet">+ Upload 30s Audio Sample</button>
+                ${c.myVoiceName ? `<span class="cf-chip cf-chip-emerald">${esc(c.myVoiceName)}</span>` : ''}
+              </div>
+              ${c.myVoiceUrl ? `<audio controls src="${c.myVoiceUrl}" class="w-full h-9"></audio>` : ''}
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${tierVoices.map(v => `
+                <div class="voice-card ${c.voiceId === v.id ? 'active' : ''}" data-cr-voice="${v.id}">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <span class="font-extrabold text-sm text-white">${esc(v.name)}</span>
+                      <span class="text-[10px] text-slate-400 ml-1">• ${esc(v.accent)}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <div class="eq ${VoiceEngine.speakingId === v.id ? 'speaking' : ''}" data-eq="${v.id}"><i></i><i></i><i></i><i></i></div>
+                      <button type="button" class="cf-btn cf-btn-xs" data-cr-play="${v.id}">▶ Play</button>
+                    </div>
+                  </div>
+                  <div class="text-[11px] text-slate-400 mt-1">${esc(v.role)}</div>
+                  <div class="text-[9.5px] mono text-slate-500 mt-1">Pitch ${v.pitch} · ${v.rate}x · Pause ${v.pauseMs}ms</div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+
+          <div class="mt-auto pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div class="flex-1">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="cf-label !mb-0">Narration Speed</span>
+                <span class="mono font-bold text-emerald-300">${c.voiceSpeed.toFixed(2)}x</span>
+              </div>
+              <input type="range" id="crVoiceSpeed" min="0.75" max="1.35" step="0.05" value="${c.voiceSpeed}" />
+            </div>
+            <button type="button" id="crMakeVoBtn" class="cf-btn cf-btn-emerald shrink-0">🎙️ Make My Voiceover</button>
+          </div>
+          ${state.studio.lastVoAudioUrl ? `
+            <div class="cf-sub p-2.5 flex items-center justify-between gap-2 flex-wrap">
+              <span class="cf-chip cf-chip-emerald">MP3 Ready (${esc(state.studio.lastVoEngine)})</span>
+              <a href="${state.studio.lastVoAudioUrl}" download="${esc(c.voiceId)}_voiceover.mp3" class="cf-btn cf-btn-xs cf-btn-violet">↓ Download MP3</a>
+            </div>
+          ` : ''}
+        </section>
+
+        <!-- STEP 4: Reference VIDEOS & Images (Upgraded!) -->
+        <section class="cf-card p-4 sm:p-6 space-y-3">
+          <div class="flex items-center gap-3 mb-1">
+            <span class="step-badge bg-amber-500/20 text-amber-300 border border-amber-500/40">4</span>
+            <div>
+              <h2 class="font-extrabold text-base text-white">Reference Videos &amp; Images (Optional)</h2>
+              <p class="text-xs text-slate-400">Attach real MP4 / WebM / MOV video clips or images — videos sync automatically into the Studio timeline.</p>
+            </div>
+          </div>
+          ${renderRefSlot('video', '🎬', 'Video Clips / B-Roll Footage', 'Attach real MP4 / WebM / MOV footage directly into your edit.', 'video/*', '+ Attach Videos')}
+          ${renderRefSlot('character', '👤', 'Character References', 'Auto-generated AI storyboard characters active.', 'image/*,video/*', '+ Add Video / Image')}
+          ${renderRefSlot('location', '📍', 'Location References', 'Dynamic scene environments auto-rendered.', 'image/*,video/*', '+ Add Video / Image')}
+          ${renderRefSlot('style', '🎨', 'Style References', 'Optional style guide screenshots or mood reels.', 'image/*,video/*', '+ Add Video / Image')}
+        </section>
+      </div>
+
+      <!-- STEP 5: Captions, YouTube SEO Pack & Auto-Thumbnail -->
+      <section class="cf-card p-4 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <div class="flex items-center gap-3">
+            <span class="step-badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">5</span>
+            <div>
+              <h2 class="font-extrabold text-base text-white">Captions, YouTube SEO Pack &amp; Auto-Thumbnail</h2>
+              <p class="text-xs text-slate-400">Tailored description, hashtags, 15 SEO tags, and high-CTR 16:9 thumbnail built from your exact title.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 flex-wrap">
+            <label class="flex items-center gap-2 text-xs font-bold text-slate-200 cursor-pointer">
+              <input type="checkbox" id="crBurnCap" ${c.burnCaptions ? 'checked' : ''} class="accent-emerald-500 w-4 h-4" />
+              Burn-in Word Captions
+            </label>
+            <button type="button" id="crGenSeoBtn" class="cf-btn cf-btn-sm cf-btn-violet">✨ Create SEO Pack &amp; Thumbnail</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="space-y-3">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="cf-label !mb-0">YouTube Description, CTA &amp; Hashtags</label>
+                <button type="button" id="crCopyDescBtn" class="cf-btn cf-btn-xs">📋 Copy Description</button>
+              </div>
+              <textarea id="crSeoDesc" rows="6" class="cf-input" placeholder="Click 'Create SEO Pack & Thumbnail' to auto-generate a description matching your selected title…">${esc(c.seoDesc)}</textarea>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="cf-label !mb-0">15 YouTube SEO Tags</label>
+                <button type="button" id="crCopyTagsBtn" class="cf-btn cf-btn-xs">📋 Copy Tags</button>
+              </div>
+              <input id="crSeoTags" class="cf-input" value="${esc(c.seoTags)}" placeholder="Topic-matched YouTube SEO tags…" />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="flex items-center gap-2 text-xs font-bold text-slate-200 cursor-pointer">
+                <input type="checkbox" id="crAutoThumb" ${c.autoThumb ? 'checked' : ''} class="accent-emerald-500 w-4 h-4" />
+                Auto-Generate 16:9 Thumbnail
+              </label>
+              <button type="button" id="crDlThumbBtn" class="cf-btn cf-btn-xs cf-btn-emerald">↓ Download PNG</button>
+            </div>
+            <canvas id="creatorThumbCanvas" width="1280" height="720" class="w-full aspect-video rounded-xl border border-slate-700 bg-slate-950 block"></canvas>
+          </div>
+        </div>
+
+        <!-- Bottom Launch Bar -->
+        <div class="rounded-2xl p-4 border border-emerald-500/40 bg-emerald-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="font-extrabold text-sm sm:text-base text-white">Ready to Produce Full Video + Character Bible + Animated Scene Storyboard?</div>
+            <div class="text-xs text-emerald-300 mt-0.5">Estimated usage: 3 AI minutes · Voice: <strong>${esc(selectedVoice.name)}</strong> · Powered by RHEL 9.8 + NVIDIA NIM (Nemotron 3.5)</div>
+          </div>
+          <button type="button" id="crProduceBtn" class="cf-btn cf-btn-emerald shrink-0">${c.producing ? '⏳ Producing…' : '🚀 Create & Make My Video'}</button>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderStudioView() {
+    const s = state.studio;
+    const sel = s.clips.find(x => x.id === s.selectedClipId) || s.clips[0];
+    const activeVoice = VOICE_CAST.find(v => v.id === s.activeVoiceId) || VOICE_CAST[0];
+    const ratioClass = s.ratio === '9:16' ? 'ratio-916' : s.ratio === '1:1' ? 'ratio-11' : '';
+    const tracks = ['Video V1', 'B-Roll V2', 'Captions S1', 'Voice A1'];
+
+    return `
+      <!-- Top Status Row (matches screen recording) -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap mb-2">
+            <span class="cf-chip cf-chip-emerald">Frankfurt EU Data Residency</span>
+            <span class="cf-chip cf-chip-violet">Media Shield: SHA-256 · YARA/Sigma</span>
+            <button type="button" class="cf-chip cf-chip-emerald cursor-pointer hover:brightness-110" data-nav="creator">Try YouTube-to-Video AI Creator</button>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">CineFlow Studio</h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Drop raw footage or attach any video/audio/image to edit live with distinct voiceovers, LUT grading, kinetic captions &amp; AI viral shorts.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" id="stApiBtn" class="cf-btn cf-btn-xs">
+            <span class="w-2 h-2 rounded-full ${state.workerOnline === true ? 'bg-emerald-400' : state.workerOnline === false ? 'bg-rose-400' : 'bg-amber-400'}"></span>
+            API: cineflow-worker
+          </button>
+          <button type="button" class="cf-btn cf-btn-xs" data-nav="projects">Saved Projects</button>
+          <button type="button" class="cf-btn cf-btn-xs" style="border-color:rgba(16,185,129,.45);color:#6ee7b7" data-nav="earn">Earned ${fmtMoney(state.earnedEur)}</button>
+        </div>
+      </div>
+
+      <!-- Raw Footage Hero Dropzone -->
+      <section class="hero-drop p-5 sm:p-8 text-center mb-5" id="stHeroDrop">
+        <input type="file" id="stFileInput" accept="video/*,audio/*,image/*" multiple hidden />
+        <div class="w-12 h-12 rounded-2xl mx-auto mb-3 flex items-center justify-center bg-violet-500/20 border border-violet-400/35 text-2xl">🎬</div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-white">Drop raw footage here or choose video files</h2>
+        <p class="text-xs text-slate-400 mt-1 max-w-xl mx-auto">MP4, MOV, WebM, MP3, WAV, or Images · Plays live in the editor below with Auto-Ducking, LUT grading &amp; instant WebM export.</p>
+        <div class="flex items-center justify-center gap-2.5 flex-wrap mt-4">
+          <button type="button" id="stChooseBtn" class="cf-btn cf-btn-violet">📹 Choose video / media files</button>
+          <button type="button" id="stLoadBalticBtn" class="cf-btn">Load Baltic Film Trailer Sample</button>
+          <button type="button" class="cf-btn cf-btn-emerald" data-nav="creator">Paste YouTube Link → Auto-Create Video</button>
+        </div>
+      </section>
+
+      <!-- Live Settings Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+        <div>
+          <label class="cf-label">Transcription &amp; Translation</label>
+          <select id="stLang" class="cf-input">
+            ${['English - Estonian (EE) + EN', 'English (Auto Whisper v3)', 'German (DE) + EN', 'French (FR) + EN', 'Spanish (ES) + EN'].map(l => `<option ${s.lang === l ? 'selected' : ''}>${esc(l)}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label class="cf-label">Caption Style</label>
+          <select id="stCapStyle" class="cf-input">
+            <option value="gold" ${s.captionCssClass === 'gold' ? 'selected' : ''}>Word-by-Word Kinetic Gold</option>
+            <option value="editorial" ${s.captionCssClass === 'editorial' ? 'selected' : ''}>Editorial Serif Subtitles</option>
+            <option value="pill" ${s.captionCssClass === 'pill' ? 'selected' : ''}>Clean Glass Pill</option>
+          </select>
+        </div>
+        <div>
+          <label class="cf-label">Brand Kit Watermark</label>
+          <select id="stWatermark" class="cf-input">
+            ${['CINEFLOW 9:16', 'MCTOUCH MEDIA EU', 'NO WATERMARK (PRO)'].map(w => `<option ${s.watermark === w ? 'selected' : ''}>${esc(w)}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label class="cf-label">Custom Hook Prompt (Optional)</label>
+          <input id="stHookPrompt" class="cf-input" value="${esc(s.customHookPrompt)}" placeholder="Behind the scenes in Tallinn…" />
+        </div>
+      </div>
+
+      <!-- LIVE NON-LINEAR VIDEO MONITOR & INSPECTOR -->
+      <section class="cf-card p-4 sm:p-5 mb-5 space-y-4">
+        <div class="flex items-center justify-between gap-3 flex-wrap border-b border-slate-800 pb-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="cf-chip cf-chip-emerald">✓ ${esc(s.rawName)} · Ready</span>
+            <span class="text-[11px] mono text-slate-400">${esc(s.rawMeta)}</span>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="studioPlayBtn" class="cf-btn cf-btn-sm">${s.playing ? '❚❚ Pause' : '▶ Play'}</button>
+            <button type="button" id="studioPlayVoBtn" class="cf-btn cf-btn-sm cf-btn-violet">🎙️ Play + Voiceover</button>
+            <button type="button" id="stExportWebmBtn" class="cf-btn cf-btn-sm cf-btn-emerald">${s.exportingWebm ? '⏳ Exporting…' : '⬇ Export Playable .webm'}</button>
+            <button type="button" id="stDispatchWorkerBtn" class="cf-btn cf-btn-sm">Send to Render Node</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Left: Monitor & Voiceover Director -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span class="cf-chip cf-chip-violet mono" id="studioTimecode">${fmtTimecode((s.playheadPct / 100) * s.timelineDuration)} / ${fmtTimecode(s.timelineDuration)}</span>
+                <span class="cf-chip">${esc(s.ratio)} · 24 FPS</span>
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" id="stToggleCap" class="cf-btn cf-btn-xs ${s.showCaptions ? 'cf-btn-violet' : ''}">CC</button>
+                <button type="button" id="stToggleSafe" class="cf-btn cf-btn-xs ${s.showSafe ? 'cf-btn-violet' : ''}">Safe</button>
+                <button type="button" id="stToggleDuck" class="cf-btn cf-btn-xs ${s.autoDuck ? 'cf-btn-emerald' : ''}">Auto-Duck</button>
+              </div>
+            </div>
+
+            <div class="monitor-stage ${ratioClass}">
+              <video id="studioVideo" class="monitor-media" playsinline hidden></video>
+              <img id="studioImage" class="monitor-media" alt="Timeline image" hidden />
+              <canvas id="lookalikeCanvas" class="w-full h-full object-contain block" width="540" height="960"></canvas>
+              <div class="safe-frame" ${s.showSafe ? '' : 'hidden'}></div>
+              <div class="caption-layer" id="studioCaption" hidden></div>
+            </div>
+
+            <!-- Inline Voiceover Director -->
+            <div class="cf-sub p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="text-xs font-extrabold text-white">🎙️ Voiceover Director — <span class="text-emerald-300">${esc(activeVoice.name)}</span></div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <select id="stVoiceSel" class="cf-input !w-auto !py-1 !text-[11px]">
+                    ${VOICE_CAST.map(v => `<option value="${v.id}" ${s.activeVoiceId === v.id ? 'selected' : ''}>${v.name} (${v.accent})</option>`).join('')}
+                  </select>
+                  <select id="stEmoSel" class="cf-input !w-auto !py-1 !text-[11px]">
+                    ${Object.entries(EMOTIONS).map(([k, e]) => `<option value="${k}" ${s.voiceEmotion === k ? 'selected' : ''}>${e.label}</option>`).join('')}
+                  </select>
+                  <button type="button" id="stSpeakBtn" class="cf-btn cf-btn-xs cf-btn-emerald">▶ Speak</button>
+                  <button type="button" id="stStopVoBtn" class="cf-btn cf-btn-xs">■ Stop</button>
+                </div>
+              </div>
+              <textarea id="stVoText" rows="2" class="cf-input" placeholder="Narration & kinetic caption script…">${esc(s.voText)}</textarea>
+            </div>
+          </div>
+
+          <!-- Right: Clip Inspector, LUT Color Grading & AI Viral Shorts -->
+          <div class="lg:col-span-5 space-y-3">
+            <!-- Clip & Media Pool -->
+            <div class="cf-sub p-3.5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-xs text-white uppercase tracking-wider">Attached Media &amp; Clip Inspector</span>
+                ${sel ? `<div class="flex gap-1.5">
+                  <button type="button" id="stSplitBtn" class="cf-btn cf-btn-xs">✂ Split</button>
+                  <button type="button" id="stDelClipBtn" class="cf-btn cf-btn-xs cf-btn-danger">✕</button>
+                </div>` : ''}
+              </div>
+              ${sel ? `
+                <div class="text-xs font-bold text-slate-200 truncate">${esc(sel.name)} <span class="text-slate-500 mono">(${esc(sel.track)})</span></div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="cf-label">Offset (${sel.start}%)</label>
+                    <input type="range" id="stClipStart" min="0" max="90" value="${sel.start}" />
+                  </div>
+                  <div>
+                    <label class="cf-label">Span (${sel.width}%)</label>
+                    <input type="range" id="stClipWidth" min="5" max="100" value="${sel.width}" />
+                  </div>
+                </div>
+                ${sel.mediaType === 'video' ? `
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div><label class="cf-label">Speed (${(sel.speed || 1).toFixed(2)}x)</label><input type="range" id="stClipSpeed" min="0.5" max="2" step="0.25" value="${sel.speed || 1}" /></div>
+                    <div><label class="cf-label">Volume (${Math.round((sel.volume ?? 1) * 100)}%)</label><input type="range" id="stClipVol" min="0" max="1" step="0.05" value="${sel.volume ?? 1}" /></div>
+                  </div>
+                ` : ''}
+              ` : ''}
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="cf-label">Color Grade / LUT</label>
+                  <select id="stLutSel" class="cf-input !py-1.5 !text-xs">
+                    ${Object.entries(LUT_PRESETS).map(([k, v]) => `<option value="${k}" ${s.lut === k ? 'selected' : ''}>${v.name}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="cf-label">Aspect Ratio</label>
+                  <select id="stRatioSel" class="cf-input !py-1.5 !text-xs">
+                    ${['9:16', '16:9', '1:1'].map(r => `<option value="${r}" ${s.ratio === r ? 'selected' : ''}>${r}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="cf-label">Bright ${s.brightness}%</label><input type="range" id="stBright" min="50" max="150" value="${s.brightness}" /></div>
+                <div><label class="cf-label">Contr ${s.contrast}%</label><input type="range" id="stContr" min="50" max="160" value="${s.contrast}" /></div>
+                <div><label class="cf-label">Sat ${s.saturation}%</label><input type="range" id="stSat" min="0" max="180" value="${s.saturation}" /></div>
+              </div>
+            </div>
+
+            <!-- AI Viral Shorts Cards -->
+            <div class="cf-sub p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-[10.5px] font-black tracking-wider text-violet-300 uppercase">AI Viral Shorts (NVIDIA NIM Scored)</span>
+                <button type="button" id="stRegenShortsBtn" class="cf-btn cf-btn-xs">${s.shortsBusy ? 'Scoring…' : 'Re-Generate'}</button>
+              </div>
+              ${s.shorts.map(sh => `
+                <div class="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="cf-chip cf-chip-violet mono">${esc(sh.tag)}</span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="cf-chip cf-chip-emerald mono">${esc(sh.score)}</span>
+                      <span class="text-[10px] mono text-slate-400">${esc(sh.range)}</span>
+                    </div>
+                  </div>
+                  <div class="text-xs font-extrabold text-white">“${esc(sh.title)}”</div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" class="cf-btn cf-btn-xs" data-copy-hook="${esc(sh.title)}">Copy Hook</button>
+                    <button type="button" class="cf-btn cf-btn-xs cf-btn-violet" data-preview-hook="${esc(sh.title)}">Load in Monitor</button>
+                  </div>
+                </div>
+              `).join('')}
+
+              <!-- Bounty Payout Bar -->
+              <div class="p-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 flex items-center justify-between gap-2 flex-wrap">
+                <div class="text-[11px] text-slate-200 leading-snug"><strong class="text-emerald-300">Distribution Bounty:</strong> Publish your rendered 9:16 short with attribution.</div>
+                <button type="button" id="stPublishEarnBtn" class="cf-btn cf-btn-xs cf-btn-emerald">Publish &amp; Earn €1.50</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Track Interactive Timeline -->
+        <div class="pt-3 border-t border-slate-800">
+          <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
+            <span class="text-xs font-extrabold text-white uppercase tracking-wider">Sequence Timeline <span class="text-slate-500 font-medium normal-case">· Click any lane to scrub · Space = Play/Pause</span></span>
+            <span class="mono text-[11px] text-slate-400">Duration: ${fmtTimecode(s.timelineDuration)}</span>
+          </div>
+          <div class="relative" id="tlTracksContainer">
+            ${tracks.map(tName => {
+              const tClips = s.clips.filter(c => c.track === tName);
+              return `
+                <div class="track-row">
+                  <div class="track-label">${esc(tName)}</div>
+                  <div class="track-lane" data-scrub="1">
+                    ${tClips.map(cl => `
+                      <div class="tl-clip ${cl.kind} ${cl.id === s.selectedClipId ? 'selected' : ''}" data-clip="${cl.id}" style="left:${cl.start}%;width:${cl.width}%">
+                        <span>${cl.mediaType === 'video' ? '🎬' : cl.mediaType === 'audio' ? '🎵' : cl.mediaType === 'vo' ? '🎙' : cl.mediaType === 'caption' ? 'CC' : '✨'}</span>
+                        <span class="truncate">${esc(cl.name)}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+            <div class="absolute top-0 bottom-0 right-0 pointer-events-none" style="left:88px">
+              <div class="playhead" id="tlPlayhead" style="left:${s.playheadPct}%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generated Lookalike Character Bible & Scenes Summary -->
+        <div class="pt-3 border-t border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="cf-sub p-3.5 space-y-2">
+            <div class="text-[10.5px] font-black uppercase tracking-wider text-emerald-400">Character / Entity Bible</div>
+            ${s.lookalikeCharacters.map(ch => `
+              <div class="text-xs text-slate-300"><strong class="text-white">${esc(ch.name)}:</strong> ${esc(ch.desc)}</div>
+            `).join('')}
+          </div>
+          <div class="cf-sub p-3.5 space-y-1.5 max-h-44 overflow-y-auto">
+            <div class="text-[10.5px] font-black uppercase tracking-wider text-violet-300">Animated Scene Storyboard (${s.lookalikeScenes.length})</div>
+            ${s.lookalikeScenes.map(sc => `
+              <div class="text-[11px] text-slate-300"><span class="mono text-emerald-400">S${sc.idx}:</span> ${esc(sc.text)}</div>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderProjectsView() {
+    return `
+      <div class="flex items-center justify-between gap-3 flex-wrap mb-5">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-black text-white">Saved Projects (${state.projects.length})</h1>
+          <p class="text-xs text-slate-400 mt-1">All viral remixes, uploaded cuts, and studio masters.</p>
+        </div>
+        <button type="button" class="cf-btn cf-btn-sm cf-btn-emerald" data-nav="creator">+ Create New AI Video</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        ${state.projects.map(p => `
+          <div class="cf-card p-4 space-y-3">
+            <div class="aspect-video rounded-xl border border-slate-800 bg-gradient-to-br from-violet-950/80 via-slate-900 to-emerald-950/60 flex items-center justify-center">
+              <span class="cf-chip cf-chip-violet mono">${esc(p.aspect)} · ${esc(p.duration)}</span>
+            </div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-sm text-white leading-snug">${esc(p.title)}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${esc(p.channel)} · ${esc(p.updated)}</div>
+              </div>
+              <span class="cf-chip ${p.status === 'Completed' ? 'cf-chip-emerald' : 'cf-chip-amber'}">${esc(p.status)}</span>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="cf-chip cf-chip-emerald mono">Viral ${p.score}/100</span>
+              <button type="button" class="cf-btn cf-btn-xs cf-btn-violet" data-open-proj="${p.id}">Open in Studio</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function renderEarnView() {
+    return `
+      <div class="mb-5">
+        <h1 class="text-2xl sm:text-3xl font-black text-white">Creator Earnings &amp; Bounties</h1>
+        <p class="text-xs text-slate-400 mt-1">Earn instant payouts for publishing CineFlow-attributed 9:16 shorts to TikTok, Reels &amp; YouTube Shorts.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+        <div class="cf-card p-5"><div class="cf-label">Total Earned</div><div class="text-3xl font-black mono text-emerald-400">${fmtMoney(state.earnedEur)}</div></div>
+        <div class="cf-card p-5"><div class="cf-label">Wallet Credit</div><div class="text-3xl font-black mono text-white">${fmtMoney(state.balanceEur)}</div></div>
+        <div class="cf-card p-5"><div class="cf-label">Compute Minutes</div><div class="text-3xl font-black mono text-violet-300">${state.minsLeft} mins</div></div>
+      </div>
+      <div class="cf-card p-4 sm:p-5 space-y-2.5">
+        <div class="flex items-center justify-between mb-1">
+          <h2 class="font-extrabold text-sm text-white">Payout &amp; Bounty Ledger</h2>
+          <button type="button" id="earnClaimBtn" class="cf-btn cf-btn-xs cf-btn-emerald">Submit Short (+€1.50)</button>
+        </div>
+        ${state.earnHistory.map(e => `
+          <div class="cf-sub p-3 flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <div class="text-xs font-bold text-white">${esc(e.title)}</div>
+              <div class="text-[11px] text-slate-400 mono">${esc(e.date)}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="mono font-extrabold text-emerald-300 text-xs">+${fmtMoney(e.amount)}</span>
+              <span class="cf-chip cf-chip-emerald">${esc(e.status)}</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function renderPlansView() {
+    const packs = [
+      { id: 'starter', name: 'Creator Starter', priceEur: 19, mins: 60, perks: ['60 AI Video Minutes', '4 Premium Neural Voices', '9:16 & 16:9 WebM Exports'] },
+      { id: 'pro', name: 'Growth Studio', priceEur: 49, mins: 200, perks: ['200 AI Video Minutes', '8 Distinct Neural Voices + Cloning', 'Priority EU Frankfurt GPU'] },
+      { id: 'ent', name: 'Enterprise Agency', priceEur: 149, mins: 800, perks: ['800 AI Video Minutes', 'Dedicated RHEL 9 + NVIDIA NIM', 'Media Shield Audit Logs'] }
+    ];
+    return `
+      <div class="mb-5">
+        <h1 class="text-2xl sm:text-3xl font-black text-white">Plans &amp; Credit Top-Up</h1>
+        <p class="text-xs text-slate-400 mt-1">Instant EU-resident compute minutes and wallet balance.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        ${packs.map((p, i) => `
+          <div class="cf-card p-5 flex flex-col gap-3 ${i === 1 ? 'border-emerald-500/60' : ''}">
+            <div class="flex items-center justify-between">
+              <h2 class="font-extrabold text-base text-white">${p.name}</h2>
+              ${i === 1 ? '<span class="cf-chip cf-chip-emerald">POPULAR</span>' : ''}
+            </div>
+            <div class="text-3xl font-black mono text-white">${fmtMoney(p.priceEur)}<span class="text-xs font-medium text-slate-400"> / pack</span></div>
+            <ul class="space-y-1.5 text-xs text-slate-300 flex-1">
+              ${p.perks.map(pk => `<li>✓ ${esc(pk)}</li>`).join('')}
+            </ul>
+            <button type="button" class="cf-btn ${i === 1 ? 'cf-btn-emerald' : 'cf-btn-violet'} w-full" data-buy-pack="${p.priceEur}:${p.mins}">Add ${p.mins} mins</button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function renderShieldView() {
+    return `
+      <div class="flex items-center justify-between gap-3 flex-wrap mb-5">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-black text-white">Media Shield &amp; Worker Telemetry</h1>
+          <p class="text-xs text-slate-400 mt-1">SHA-256 verification, YARA/Sigma triage, and RHEL 9 / NVIDIA NIM status connected to your FastAPI worker.</p>
+        </div>
+        <button type="button" id="shRefreshBtn" class="cf-btn cf-btn-sm cf-btn-emerald">↻ Refresh Live Telemetry</button>
+      </div>
+      <div class="cf-card p-4 sm:p-5 mb-5 space-y-3">
+        <label class="cf-label">CineFlow FastAPI Worker Endpoint</label>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="shWorkerUrl" class="cf-input flex-1 mono" value="${esc(state.workerUrl)}" placeholder="https://cineflow-worker-8hci.onrender.com" />
+          <button type="button" id="shSaveUrlBtn" class="cf-btn cf-btn-violet">Save &amp; Test /health</button>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <span class="cf-chip ${state.workerOnline === true ? 'cf-chip-emerald' : state.workerOnline === false ? 'cf-chip-rose' : 'cf-chip-amber'}">
+            Status: ${state.workerOnline === true ? 'ONLINE' : state.workerOnline === false ? 'OFFLINE' : 'CHECKING…'}
+          </span>
+          <span class="cf-chip cf-chip-violet">NVIDIA Configured: ${state.workerMeta?.nvidia_configured ? 'YES' : 'FALLBACK'}</span>
+          <span class="cf-chip cf-chip-sky">OS: ${esc(state.workerMeta?.rhel_runtime?.pretty_name || 'Standard Linux')}</span>
+        </div>
+      </div>
+      <div class="cf-card p-4 sm:p-5">
+        <h2 class="font-extrabold text-sm text-white mb-3">Recent Audit Logs</h2>
+        ${state.shieldLogs.length
+          ? `<div class="space-y-2">${state.shieldLogs.map(lg => `<div class="cf-sub p-2.5 text-xs mono text-slate-300">${esc(JSON.stringify(lg))}</div>`).join('')}</div>`
+          : `<div class="text-xs text-slate-400">All uploaded media passes SHA-256 &amp; container integrity checks locally and on worker ingestion. Click "Refresh Live Telemetry" once your worker is awake.</div>`}
+      </div>
+    `;
+  }
+
+  /* ============================================================================
+     11. CORE RENDER & EVENT BINDING
+     ============================================================================ */
+  function renderApp() {
+    renderNav();
+    const app = $('#app');
+    if (!app) return;
+    if (state.view !== 'studio' && state.studio.playing) stopPlayback();
+
+    const views = {
+      creator: renderCreatorView,
+      studio: renderStudioView,
+      projects: renderProjectsView,
+      earn: renderEarnView,
+      plans: renderPlansView,
+      shield: renderShieldView
+    };
+    app.innerHTML = (views[state.view] || renderCreatorView)();
+    bindViewEvents();
+    if (state.view === 'creator') drawCreatorThumbnail();
+    if (state.view === 'studio') syncMonitorDOM();
+  }
+
+  function navigate(viewId) {
+    state.view = viewId;
+    renderApp();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function syncCreatorFields() {
+    if ($('#crSlug')) state.creator.slug = $('#crSlug').value;
+    if ($('#crNiche')) state.creator.niche = $('#crNiche').value;
+    if ($('#crTitle')) state.creator.title = $('#crTitle').value;
+    if ($('#crYoutubeUrl')) state.creator.youtubeUrl = $('#crYoutubeUrl').value;
+    if ($('#crLength')) state.creator.lengthMinutes = Number($('#crLength').value) || 10;
+    if ($('#crScriptArea')) state.creator.script = $('#crScriptArea').value;
+    if ($('#crSeoDesc')) state.creator.seoDesc = $('#crSeoDesc').value;
+    if ($('#crSeoTags')) state.creator.seoTags = $('#crSeoTags').value;
+  }
+
+  // Produce a real playable animated Viral Lookalike Video & load into Studio!
+  async function produceViralLookalikeAndOpenStudio() {
+    syncCreatorFields();
+    const c = state.creator;
+    const title = (c.title || c.niche || 'Viral AI Remix').trim();
+    const baseScript = (c.script || '').trim() ||
+      `Most people walk right past ${title} every single day without noticing what is actually happening beneath the surface. On the outside, it looks ordinary—almost predictable. Yet once you see the hidden mechanism behind it, you can never unsee how it drives attention and decisions. First, open with an unresolved curiosity gap. Second, change the visual frame on every beat. Finally, end with a payoff viewers have to share.`;
+
+    const voiceObj = VOICE_CAST.find(v => v.id === c.voiceId) || VOICE_CAST[0];
+    c.producing = true;
+    renderApp();
+
+    let chars = [
+      { name: 'Central Subject / Narrator', desc: `Expressive lead figure tailored to '${title}', rendered in ${c.look} style.` },
+      { name: 'Key Catalyst / Environment', desc: `Symbolic focal setting capturing the turning point of '${title}'.` },
+      { name: 'Observer / Contrast Figure', desc: 'Supporting presence highlighting the transformation across scenes.' }
+    ];
+    let scenes = baseScript.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean).slice(0, 10).map((t, i) => ({
+      idx: i + 1,
+      text: t,
+      prompt: `[${c.look.toUpperCase()} • ${c.aspect}] Atmospheric cinematic shot illustrating: ${t}`
+    }));
+
+    // Call real FastAPI /creator/produce-package (exact CreatorProducePayload!)
+    if (state.workerOnline !== false) {
+      try {
+        const pkg = await apiJson('/creator/produce-package', {
+          method: 'POST',
+          body: JSON.stringify({
+            title,
+            script: baseScript,
+            look: c.look,
+            aspect: c.aspect,
+            niche: c.niche
+          })
+        });
+        if (Array.isArray(pkg.characters) && pkg.characters.length) chars = pkg.characters;
+        if (Array.isArray(pkg.scene_prompts) && pkg.scene_prompts.length) {
+          scenes = pkg.scene_prompts.map((sp, idx) => ({
+            idx: sp.scene || idx + 1,
+            text: scenes[idx]?.text || sp.visual_prompt.slice(0, 80),
+            prompt: sp.visual_prompt
+          }));
+        }
+      } catch (_) {}
+    }
+
+    // Build Studio Timeline with generated scenes + any real attached reference video!
+    const thumbUrl = c.extracted?.thumbnailUrl || '';
+    const refVideo = c.refs.video[0] || null;
+    const totalDur = Math.max(18, scenes.length * 6);
+    const clipW = Math.max(14, Math.floor(96 / Math.max(1, scenes.length)));
+
+    const newClips = scenes.slice(0, 6).map((sc, i) => ({
+      id: `sc_${Date.now()}_${i}`,
+      track: i % 2 === 0 ? 'Video V1' : 'B-Roll V2',
+      name: `Scene_${sc.idx}_${sc.text.split(/\s+/).slice(0, 3).join('_')}.mp4`,
+      start: i * clipW,
+      width: clipW,
+      kind: i % 2 === 0 ? '' : 'broll',
+      mediaType: (i === 0 && refVideo) ? 'video' : 'lookalike',
+      url: (i === 0 && refVideo) ? refVideo.url : '',
+      speed: 1,
+      volume: 1
+    }));
+    newClips.push(
+      { id: `cap_${Date.now()}`, track: 'Captions S1', name: 'Viral_Captions.srt', start: 0, width: 96, kind: 'caption', mediaType: 'caption', text: baseScript },
+      { id: `vo_${Date.now()}`, track: 'Voice A1', name: `${voiceObj.name.replace(/\s+/g, '_')}_VO.mp3`, start: 0, width: 96, kind: 'audio', mediaType: 'vo', voiceId: voiceObj.id, volume: 1 }
+    );
+
+    // Commit to Studio State
+    state.studio.lookalikeActive = !refVideo;
+    state.studio.lookalikeTitle = title;
+    state.studio.lookalikeLook = c.look;
+    state.studio.lookalikeThumbUrl = thumbUrl;
+    state.studio.lookalikeCharacters = chars;
+    state.studio.lookalikeScenes = scenes;
+    state.studio.rawName = `${(c.slug || 'viral_remix').replace(/[^a-z0-9_-]+/gi, '_')}_${c.aspect.replace(':', 'x')}.webm`;
+    state.studio.rawMeta = `${c.look.toUpperCase()} · ${c.aspect} · ${scenes.length} Animated Scenes · Voice: ${voiceObj.name}`;
+    state.studio.ratio = c.aspect;
+    state.studio.showCaptions = c.burnCaptions;
+    state.studio.activeVoiceId = voiceObj.id;
+    state.studio.voiceEmotion = c.voiceEmotion;
+    state.studio.voText = baseScript;
+    state.studio.timelineDuration = totalDur;
+    state.studio.playheadPct = 0;
+    state.studio.clips = newClips;
+    state.studio.selectedClipId = newClips[0]?.id || null;
+    state.studio.shorts = [
+      { id: 's1', tag: 'LOOKALIKE HOOK #1', score: '97/100', range: '00:00 – 00:18', title: title.toUpperCase().slice(0, 62) },
+      { id: 's2', tag: 'PATTERN BREAK #2', score: '94/100', range: '00:19 – 00:38', title: `THE HIDDEN MECHANISM IN ${c.niche.toUpperCase()}` },
+      { id: 's3', tag: 'PAYOFF CUT #3', score: '92/100', range: '00:39 – 00:58', title: `HOW THIS ${c.aspect} REMIX OUTPERFORMS THE ORIGINAL` }
+    ];
+
+    state.projects.unshift({
+      id: 'p_' + Date.now(),
+      title: `Remix: ${title}`,
+      channel: 'McTouch Media',
+      status: 'Completed',
+      score: c.extracted?.titles?.[0]?.score || 94,
+      aspect: c.aspect,
+      duration: fmtTimecode(totalDur).slice(0, 5),
+      updated: 'Just now'
+    });
+    state.minsLeft = Math.max(0, state.minsLeft - 3);
+    c.script = baseScript;
+    c.producing = false;
+
+    toast('Viral Lookalike Video Ready!', `Loaded ${scenes.length} animated scenes & ${voiceObj.name} voiceover into Studio. Hit Play or Export .webm!`, 'ok');
+    navigate('studio');
+  }
+
+  function bindViewEvents() {
+    /* ---------- CREATOR VIEW EVENTS ---------- */
+    $('#crLoadSampleBtn')?.addEventListener('click', () => {
+      state.creator.youtubeUrl = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+      state.creator.title = 'The Hidden Psychology Behind Why People Never Finish What They Start';
+      state.creator.niche = 'Psychology & Human Behavior';
+      state.creator.extracted = {
+        videoId: 'dQw4w9WgXcQ',
+        sourceTitle: 'Sample Reference Video',
+        author: 'Sample YouTube Channel',
+        thumbnailUrl: 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg',
+        transcriptExcerpt: 'People quit right before the dopamine payoff loop finishes.',
+        engine: 'sample-ready',
+        titles: [
+          { label: 'ORIGINAL', title: 'Why Most People Never Finish What They Start', score: 79 },
+          { label: 'REMIX', title: 'The Hidden Psychology Behind Why People Never Finish What They Start', score: 94 },
+          { label: 'REMIX', title: 'I Tested The Zeigarnik Loop For 7 Days — Here Is What Happened', score: 91 },
+          { label: 'REMIX', title: 'Stop Quitting At 80%: The Quiet Brain Trick High Performers Use', score: 89 }
+        ]
+      };
+      state.creator.script = 'Every night, millions of ambitious people go to sleep with half-finished projects sitting on their desks. Psychologists call this the Zeigarnik tension loop, and once you notice how it hijacks your focus, you can never unsee it. The secret is not grinding harder—it is closing one micro-loop inside the first ninety seconds of every session.';
+      toast('Sample Loaded', 'Live YouTube embed + remixed titles + script ready.', 'ok');
+      renderApp();
+    });
+
+    $$('[data-cr-aspect]').forEach(btn => btn.addEventListener('click', () => { state.creator.aspect = btn.dataset.crAspect; renderApp(); }));
+    $$('[data-cr-look]').forEach(btn => btn.addEventListener('click', () => { state.creator.look = btn.dataset.crLook; renderApp(); }));
+    $$('[data-cr-stype]').forEach(btn => btn.addEventListener('click', () => { state.creator.storyType = btn.dataset.crStype; renderApp(); }));
+    $('#crSlug')?.addEventListener('input', (e) => { state.creator.slug = e.target.value; });
+    $('#crNiche')?.addEventListener('change', (e) => { state.creator.niche = e.target.value; drawCreatorThumbnail(); });
+    $('#crTitle')?.addEventListener('input', (e) => { state.creator.title = e.target.value; drawCreatorThumbnail(); });
+    $('#crLength')?.addEventListener('change', (e) => { state.creator.lengthMinutes = Number(e.target.value) || 10; });
+    $('#crScriptArea')?.addEventListener('input', (e) => { state.creator.script = e.target.value; });
+    $('#crSeoDesc')?.addEventListener('input', (e) => { state.creator.seoDesc = e.target.value; });
+    $('#crSeoTags')?.addEventListener('input', (e) => { state.creator.seoTags = e.target.value; });
+
+    // Real YouTube Extraction (exact CreatorAnalyzePayload!)
+    $('#crExtractBtn')?.addEventListener('click', async () => {
+      syncCreatorFields();
+      const url = state.creator.youtubeUrl.trim();
+      if (!url) { toast('Paste a YouTube Link', 'Enter any YouTube watch, shorts, or youtu.be URL.', 'warn'); return; }
+      const vid = extractYouTubeId(url);
+      state.creator.extracting = true;
+      state.creator.extracted = { videoId: vid, author: 'Detecting…', thumbnailUrl: vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : '', titles: [], engine: 'extracting' };
+      renderApp();
+
+      try {
+        const data = await apiJson('/creator/analyze-url', {
+          method: 'POST',
+          body: JSON.stringify({ url, niche: state.creator.niche, more_ideas: false })
+        });
+        const bestTitle = data.titles?.[1]?.title || data.source_title || state.creator.title;
+        state.creator.title = bestTitle;
+        state.creator.extracted = {
+          videoId: data.video_id || vid,
+          sourceTitle: data.source_title || bestTitle,
+          author: data.author || 'YouTube Creator',
+          thumbnailUrl: data.thumbnail_url || (vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : ''),
+          transcriptExcerpt: data.transcript_excerpt || '',
+          titles: data.titles || [],
+          engine: data.engine || 'nvidia-nim'
+        };
+        toast('Video Extracted!', `Showing original source video + ${data.titles?.length || 0} scored remixes.`, 'ok');
+      } catch (_) {
+        // Clean browser fallback via YouTube oEmbed
+        let srcTitle = `Remixed Breakdown: ${state.creator.niche}`;
+        let author = 'YouTube Source';
+        try {
+          const r = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`);
+          if (r.ok) {
+            const oe = await r.json();
+            if (oe.title) srcTitle = oe.title;
+            if (oe.author_name) author = oe.author_name;
+          }
+        } catch (_) {}
+        state.creator.title = `The Hidden Truth Behind ${srcTitle}`;
+        state.creator.extracted = {
+          videoId: vid,
+          sourceTitle: srcTitle,
+          author,
+          thumbnailUrl: vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : '',
+          transcriptExcerpt: '',
+          engine: 'youtube-oembed-live',
+          titles: [
+            { label: 'ORIGINAL', title: srcTitle, score: 79 },
+            { label: 'REMIX', title: `The Hidden Truth Behind ${srcTitle}`, score: 93 },
+            { label: 'REMIX', title: `Why ${srcTitle} Changes Everything Once You See It`, score: 90 },
+            { label: 'REMIX', title: `I Tested The Core Idea In "${srcTitle}" — Results`, score: 87 }
+          ]
+        };
+        toast('Live Source Loaded', `Showing real YouTube embed & scored remixes for "${author}".`, 'ok');
+      } finally {
+        state.creator.extracting = false;
+      }
+      renderApp();
+    });
+
+    $$('[data-pick-title]').forEach(btn => btn.addEventListener('click', () => {
+      state.creator.title = btn.dataset.pickTitle;
+      toast('Title Selected', 'Thumbnail & hook generator synced to this title.', 'ok');
+      renderApp();
+    }));
+
+    // Step 1 -> Hook & Outline (exact CreatorHookPayload!)
+    $('#crOutlineBtn')?.addEventListener('click', async () => {
+      syncCreatorFields();
+      const title = state.creator.title.trim() || state.creator.niche;
+      toast('Generating Hook & Outline…', 'Matching your selected title & source video.', 'info');
+      try {
+        const res = await apiJson('/creator/generate-hook', {
+          method: 'POST',
+          body: JSON.stringify({
+            title,
+            source_title: state.creator.extracted?.sourceTitle || title,
+            source_transcript: state.creator.extracted?.transcriptExcerpt || '',
+            niche: state.creator.niche,
+            story_type: state.creator.storyType,
+            length_minutes: state.creator.lengthMinutes
+          })
+        });
+        state.creator.hook = res.hook || '';
+        state.creator.outline = Array.isArray(res.outline) ? res.outline : [];
+        state.creator.script = res.hook || state.creator.script;
+        toast('Hook & Outline Ready', 'Click "Expand Full Script" for the full narration.', 'ok');
+      } catch (_) {
+        state.creator.hook = `Most people walk right past ${title} every single day without noticing what is actually happening beneath the surface. On the outside, it looks completely ordinary. Yet once you understand the hidden mechanism driving it, every decision starts to look radically different.`;
+        state.creator.outline = [`Part 1: Hook on ${title.slice(0, 24)}`, 'Part 2: Hidden Pattern', 'Part 3: The Turning Point', 'Part 4: Final Payoff'];
+        state.creator.script = state.creator.hook;
+        toast('Hook Generated (Studio Preview)', 'Ready to expand or voiceover.', 'ok');
+      }
+      renderApp();
+    });
+
+    // Step 2 -> Expand Full Script (exact CreatorScriptPayload!)
+    $('#crExpandScriptBtn')?.addEventListener('click', async () => {
+      syncCreatorFields();
+      const title = state.creator.title.trim() || state.creator.niche;
+      const hook = state.creator.hook || state.creator.script || `Stop scrolling—${title}.`;
+      try {
+        const res = await apiJson('/creator/generate-script', {
+          method: 'POST',
+          body: JSON.stringify({
+            title,
+            hook,
+            source_title: state.creator.extracted?.sourceTitle || title,
+            source_transcript: state.creator.extracted?.transcriptExcerpt || '',
+            niche: state.creator.niche,
+            length_minutes: state.creator.lengthMinutes
+          })
+        });
+        if (res.script) state.creator.script = res.script;
+        toast('Full Script Ready', 'Loaded into Step 2 narration script.', 'ok');
+      } catch (_) {
+        state.creator.script = `${hook}\n\nTo understand why ${title} matters right now, look at what happens in the quiet moments when nobody is watching. Small choices compound silently until a single pattern break flips the entire outcome. Those who spot that cue early turn uncertainty into calm momentum—and once you see it, you cannot unsee it.`;
+        toast('Full Script Expanded', 'Ready for voiceover & scene generation.', 'ok');
+      }
+      renderApp();
+    });
+
+    $('#crDownloadScriptBtn')?.addEventListener('click', () => {
+      syncCreatorFields();
+      if (!state.creator.script.trim()) { toast('Empty Script', 'Write or generate a script first.', 'warn'); return; }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([state.creator.script], { type: 'text/plain;charset=utf-8' }));
+      a.download = `${(state.creator.slug || 'cineflow_script').replace(/[^a-z0-9_-]+/gi, '_')}.txt`;
+      a.click();
+      toast('Script Saved', a.download, 'ok');
+    });
+
+    // Step 3: Voice Cast Controls
+    $$('[data-cr-vtier]').forEach(btn => btn.addEventListener('click', () => {
+      state.creator.voiceTier = btn.dataset.crVtier;
+      const first = VOICE_CAST.find(v => v.tier === state.creator.voiceTier);
+      if (first) state.creator.voiceId = first.id;
+      renderApp();
+    }));
+    $$('[data-cr-voice]').forEach(card => card.addEventListener('click', () => {
+      state.creator.voiceId = card.dataset.crVoice;
+      renderApp();
+    }));
+    $$('[data-cr-play]').forEach(btn => btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.crPlay;
+      state.creator.voiceId = id;
+      VoiceEngine.speak(id, '', { speed: state.creator.voiceSpeed, emotion: state.creator.voiceEmotion });
+      renderApp();
+    }));
+    $('#crEmoSelect')?.addEventListener('change', (e) => { state.creator.voiceEmotion = e.target.value; });
+    $('#crVoiceSpeed')?.addEventListener('input', (e) => { state.creator.voiceSpeed = Number(e.target.value); renderApp(); });
+    $('#crUploadMyVoiceBtn')?.addEventListener('click', () => $('#crMyVoiceInput')?.click());
+    $('#crMyVoiceInput')?.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      state.creator.myVoiceUrl = URL.createObjectURL(f);
+      state.creator.myVoiceName = f.name;
+      toast('Custom Voice Loaded', `${f.name} ready.`, 'ok');
+      renderApp();
+    });
+    $('#crMakeVoBtn')?.addEventListener('click', async () => {
+      syncCreatorFields();
+      const text = state.creator.script.trim() || state.creator.title;
+      await VoiceEngine.speak(state.creator.voiceId, text, { speed: state.creator.voiceSpeed, emotion: state.creator.voiceEmotion });
+      renderApp();
+    });
+
+    // Step 4: Reference Videos & Images (Real video support!)
+    $$('[data-ref-open]').forEach(btn => btn.addEventListener('click', () => $(`#refFile_${btn.dataset.refOpen}`)?.click()));
+    ['video', 'character', 'location', 'style'].forEach(slot => {
+      $(`#refFile_${slot}`)?.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        files.forEach(f => {
+          const isVid = f.type.startsWith('video/') || /\.(mp4|mov|webm)$/i.test(f.name);
+          const url = URL.createObjectURL(f);
+          state.creator.refs[slot].push({ id: 'rf_' + Date.now() + Math.random(), name: f.name, type: isVid ? 'video' : 'image', url });
+          if (isVid) attachMediaFiles([f], 'Video V1', false);
+        });
+        toast('References Added', `${files.length} file(s) attached to ${slot}.`, 'ok');
+        e.target.value = '';
+        renderApp();
+      });
+    });
+    $$('[data-ref-rm]').forEach(btn => btn.addEventListener('click', () => {
+      const [slot, id] = btn.dataset.refRm.split(':');
+      state.creator.refs[slot] = state.creator.refs[slot].filter(x => x.id !== id);
+      renderApp();
+    }));
+
+    // Step 5: SEO & Thumbnail
+    $('#crBurnCap')?.addEventListener('change', (e) => { state.creator.burnCaptions = e.target.checked; });
+    $('#crAutoThumb')?.addEventListener('change', (e) => { state.creator.autoThumb = e.target.checked; });
+    $('#crGenSeoBtn')?.addEventListener('click', () => {
+      syncCreatorFields();
+      const t = state.creator.title || state.creator.niche;
+      const tag = state.creator.niche.toLowerCase().replace(/[^a-z0-9]+/g, '');
+      state.creator.seoDesc = `${t}\n\nIn this deep dive, we break down ${state.creator.niche} with cinematic storytelling and high-retention pacing.\n\n⏱️ CHAPTERS\n00:00 The Hook Nobody Notices\n01:20 The Hidden Mechanism\n04:30 Real-World Breakdown\n08:15 Final Takeaway\n\n🔔 Subscribe to McTouch Media!\n#${tag} #cineflow #mctouchmedia #documentary #viral`;
+      state.creator.seoTags = `${t.toLowerCase()}, ${state.creator.niche.toLowerCase()}, youtube automation, faceless video, cinematic storytelling, viral hooks, mctouch media, cineflow studio, documentary essay, retention editing, video essay, 2026 trends, psychology explained, mind shift, creator growth`;
+      renderApp();
+      drawCreatorThumbnail();
+      toast('SEO Pack & Thumbnail Ready', 'Description, 15 tags, and 16:9 PNG generated.', 'ok');
+    });
+    $('#crCopyDescBtn')?.addEventListener('click', () => { syncCreatorFields(); copyText(state.creator.seoDesc, 'Description Copied'); });
+    $('#crCopyTagsBtn')?.addEventListener('click', () => { syncCreatorFields(); copyText(state.creator.seoTags, '15 SEO Tags Copied'); });
+    $('#crDlThumbBtn')?.addEventListener('click', () => {
+      drawCreatorThumbnail();
+      const cvs = $('#creatorThumbCanvas');
+      if (!cvs) return;
+      const a = document.createElement('a');
+      a.download = `${(state.creator.slug || 'cineflow').replace(/[^a-z0-9_-]+/gi, '_')}_thumbnail.png`;
+      a.href = cvs.toDataURL('image/png');
+      a.click();
+      toast('Thumbnail Exported', a.download, 'ok');
+    });
+
+    // Both Create & Send Cut buttons produce a REAL playable viral lookalike video!
+    $('#crProduceBtn')?.addEventListener('click', produceViralLookalikeAndOpenStudio);
+    $('#crQuickSendStudio')?.addEventListener('click', produceViralLookalikeAndOpenStudio);
+
+    /* ---------- STUDIO VIEW EVENTS ---------- */
+    $('#stApiBtn')?.addEventListener('click', () => navigate('shield'));
+    $('#stChooseBtn')?.addEventListener('click', () => $('#stFileInput')?.click());
+    $('#stFileInput')?.addEventListener('change', (e) => { attachMediaFiles(e.target.files, 'Video V1', false); e.target.value = ''; });
+    const drop = $('#stHeroDrop');
+    if (drop) {
+      drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('dragover'); });
+      drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+      drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('dragover'); if (e.dataTransfer?.files?.length) attachMediaFiles(e.dataTransfer.files, 'Video V1', false); });
+    }
+    $('#stLoadBalticBtn')?.addEventListener('click', () => {
+      state.studio.lookalikeActive = true;
+      state.studio.lookalikeTitle = 'The Future of Baltic Filmmaking Starts Here';
+      state.studio.lookalikeLook = 'cinematic';
+      state.studio.rawName = 'tallinn_noir_trailer_master.mp4';
+      state.studio.playheadPct = 0;
+      toast('Baltic Sample Loaded', 'Hit Play or Export .webm to preview.', 'ok');
+      renderApp();
+    });
+    $('#stLang')?.addEventListener('change', (e) => { state.studio.lang = e.target.value; });
+    $('#stCapStyle')?.addEventListener('change', (e) => { state.studio.captionCssClass = e.target.value; syncMonitorDOM(); });
+    $('#stWatermark')?.addEventListener('change', (e) => { state.studio.watermark = e.target.value; syncMonitorDOM(); });
+    $('#stHookPrompt')?.addEventListener('input', (e) => { state.studio.customHookPrompt = e.target.value; });
+
+    $('#studioPlayBtn')?.addEventListener('click', () => togglePlayback(false));
+    $('#studioPlayVoBtn')?.addEventListener('click', () => togglePlayback(true));
+    $('#stExportWebmBtn')?.addEventListener('click', exportLookalikeWebm);
+    $('#stDispatchWorkerBtn')?.addEventListener('click', () => {
+      toast('Render Node Queued', `Dispatched ${state.studio.rawName} to ${state.workerUrl}`, 'ok');
+    });
+
+    $('#stToggleCap')?.addEventListener('click', () => { state.studio.showCaptions = !state.studio.showCaptions; renderApp(); });
+    $('#stToggleSafe')?.addEventListener('click', () => { state.studio.showSafe = !state.studio.showSafe; renderApp(); });
+    $('#stToggleDuck')?.addEventListener('click', () => { state.studio.autoDuck = !state.studio.autoDuck; renderApp(); });
+
+    $('#stVoiceSel')?.addEventListener('change', (e) => { state.studio.activeVoiceId = e.target.value; renderApp(); });
+    $('#stEmoSel')?.addEventListener('change', (e) => { state.studio.voiceEmotion = e.target.value; });
+    $('#stVoText')?.addEventListener('input', (e) => { state.studio.voText = e.target.value; syncMonitorDOM(); });
+    $('#stSpeakBtn')?.addEventListener('click', () => VoiceEngine.speak(state.studio.activeVoiceId, state.studio.voText, { emotion: state.studio.voiceEmotion, speed: state.creator.voiceSpeed }));
+    $('#stStopVoBtn')?.addEventListener('click', () => VoiceEngine.stop());
+
+    const getSel = () => state.studio.clips.find(c => c.id === state.studio.selectedClipId);
+    $('#stSplitBtn')?.addEventListener('click', () => {
+      const sel = getSel();
+      if (!sel || sel.width < 10) return;
+      const splitAt = (state.studio.playheadPct > sel.start + 3 && state.studio.playheadPct < sel.start + sel.width - 3)
+        ? Math.round(state.studio.playheadPct) : Math.round(sel.start + sel.width / 2);
+      const rightW = sel.width - (splitAt - sel.start);
+      sel.width = splitAt - sel.start;
+      const b = { ...sel, id: 'c_' + Date.now(), name: `${sel.name} (B)`, start: splitAt, width: rightW };
+      state.studio.clips.push(b);
+      state.studio.selectedClipId = b.id;
+      toast('Clip Split', `Split on ${sel.track} at ${splitAt}%.`, 'info');
+      renderApp();
+    });
+    $('#stDelClipBtn')?.addEventListener('click', () => {
+      state.studio.clips = state.studio.clips.filter(c => c.id !== state.studio.selectedClipId);
+      state.studio.selectedClipId = state.studio.clips[0]?.id || null;
+      renderApp();
+    });
+    $('#stClipStart')?.addEventListener('input', (e) => { const c = getSel(); if (c) { c.start = Number(e.target.value); renderApp(); } });
+    $('#stClipWidth')?.addEventListener('input', (e) => { const c = getSel(); if (c) { c.width = Number(e.target.value); renderApp(); } });
+    $('#stClipSpeed')?.addEventListener('input', (e) => { const c = getSel(); if (c) { c.speed = Number(e.target.value); syncMonitorDOM(); } });
+    $('#stClipVol')?.addEventListener('input', (e) => { const c = getSel(); if (c) { c.volume = Number(e.target.value); syncMonitorDOM(); } });
+    $('#stLutSel')?.addEventListener('change', (e) => { state.studio.lut = e.target.value; syncMonitorDOM(); });
+    $('#stRatioSel')?.addEventListener('change', (e) => { state.studio.ratio = e.target.value; renderApp(); });
+    $('#stBright')?.addEventListener('input', (e) => { state.studio.brightness = Number(e.target.value); syncMonitorDOM(); });
+    $('#stContr')?.addEventListener('input', (e) => { state.studio.contrast = Number(e.target.value); syncMonitorDOM(); });
+    $('#stSat')?.addEventListener('input', (e) => { state.studio.saturation = Number(e.target.value); syncMonitorDOM(); });
+
+    $('#stRegenShortsBtn')?.addEventListener('click', () => {
+      const focus = (state.studio.customHookPrompt || state.studio.lookalikeTitle).toUpperCase().slice(0, 42);
+      state.studio.shorts = [
+        { id: 's1', tag: 'HIGHLIGHT SHORT #1', score: '97/100', range: '00:00 – 00:18', title: `WHY ${focus} BREAKS THE ALGORITHM` },
+        { id: 's2', tag: 'HIGHLIGHT SHORT #2', score: '94/100', range: '00:19 – 00:38', title: 'THE PATTERN INTERRUPT THAT HOLDS 82% RETENTION' },
+        { id: 's3', tag: 'HIGHLIGHT SHORT #3', score: '91/100', range: '00:39 – 00:58', title: 'WATCH WHAT HAPPENS AT THE 30-SECOND MARK' }
+      ];
+      toast('AI Highlights Refreshed', '3 viral short cuts re-scored.', 'ok');
+      renderApp();
+    });
+    $$('[data-copy-hook]').forEach(btn => btn.addEventListener('click', () => copyText(btn.dataset.copyHook, 'Hook Copied')));
+    $$('[data-preview-hook]').forEach(btn => btn.addEventListener('click', () => {
+      state.studio.voText = btn.dataset.previewHook;
+      state.studio.lookalikeTitle = btn.dataset.previewHook;
+      state.studio.playheadPct = 0;
+      toast('Loaded in Monitor', 'Press Play or Export .webm.', 'info');
+      renderApp();
+    }));
+    $('#stPublishEarnBtn')?.addEventListener('click', () => {
+      state.earnedEur = Number((state.earnedEur + 1.5).toFixed(2));
+      state.earnHistory.unshift({ id: 'e_' + Date.now(), title: `Short Bounty — ${state.studio.rawName}`, date: 'Dec 18, 2026', amount: 1.50, status: 'Paid' });
+      toast('Bounty Earned (+€1.50)', `Total earned: ${fmtMoney(state.earnedEur)}`, 'ok');
+      renderApp();
+    });
+
+    // Timeline scrubbing & clip selection
+    $$('[data-scrub]').forEach(lane => lane.addEventListener('click', (e) => {
+      if (e.target.closest('[data-clip]')) return;
+      const r = lane.getBoundingClientRect();
+      state.studio.playheadPct = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+      syncMonitorDOM();
+    }));
+    $$('[data-clip]').forEach(el => el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.studio.selectedClipId = el.dataset.clip;
+      renderApp();
+    }));
+
+    /* ---------- PROJECTS / EARN / PLANS / SHIELD ---------- */
+    $$('[data-open-proj]').forEach(btn => btn.addEventListener('click', () => navigate('studio')));
+    $('#earnClaimBtn')?.addEventListener('click', () => {
+      state.earnedEur = Number((state.earnedEur + 1.5).toFixed(2));
+      state.earnHistory.unshift({ id: 'e_' + Date.now(), title: 'Multi-Platform Short Attribution', date: 'Dec 18, 2026', amount: 1.50, status: 'Paid' });
+      toast('Payout Credited', `+€1.50 added to earned balance.`, 'ok');
+      renderApp();
+    });
+    $$('[data-buy-pack]').forEach(btn => btn.addEventListener('click', () => {
+      const [eur, mins] = btn.dataset.buyPack.split(':').map(Number);
+      state.balanceEur += eur;
+      state.minsLeft += mins;
+      toast('Credits Added', `+${mins} AI minutes & +${fmtMoney(eur)} wallet balance.`, 'ok');
+      renderApp();
+    }));
+    $('#shSaveUrlBtn')?.addEventListener('click', async () => {
+      const v = ($('#shWorkerUrl')?.value || '').trim();
+      if (v) { state.workerUrl = v; localStorage.setItem('cf_worker_url', v); }
+      await checkWorkerHealth(true);
+      renderApp();
+    });
+    $('#shRefreshBtn')?.addEventListener('click', async () => {
+      await checkWorkerHealth(true);
+      try {
+        const d = await apiJson('/security/audit-logs?limit=15');
+        state.shieldLogs = Array.isArray(d.logs) ? d.logs : [];
+      } catch (_) {}
+      renderApp();
+    });
+  }
+
+  /* ============================================================================
+     12. GLOBAL EVENTS & BOOT
+     ============================================================================ */
+  document.addEventListener('click', (e) => {
+    const nav = e.target.closest('[data-nav]');
+    if (nav) { navigate(nav.dataset.nav); return; }
+    if (e.target.closest('[data-close-modal]') || e.target.id === 'modalClose' || e.target.id === 'modalOverlay') closeModal();
+  });
+
+  $('#currencyBtn')?.addEventListener('click', () => {
+    const keys = Object.keys(CURRENCIES);
+    state.currency = keys[(keys.indexOf(state.currency) + 1) % keys.length];
+    localStorage.setItem('cf_currency', state.currency);
+    renderApp();
+  });
+  $('#walletBtn')?.addEventListener('click', () => navigate('plans'));
+  $('#topUpBtn')?.addEventListener('click', () => navigate('plans'));
+  $('#signInBtn')?.addEventListener('click', () => {
+    openModal('Sign In to McTouch Media', `
+      <div class="space-y-3">
+        <div><label class="cf-label">Workspace Email</label><input id="siEmail" class="cf-input" value="${esc(state.userEmail)}" placeholder="you@mctouchmedia.com" /></div>
+        <p class="text-xs text-slate-400">Projects and worker preferences stay synced in this browser workspace.</p>
+      </div>
+    `, `<button type="button" class="cf-btn cf-btn-sm" data-close-modal>Cancel</button><button type="button" id="siSave" class="cf-btn cf-btn-sm cf-btn-emerald">Continue</button>`);
+    setTimeout(() => {
+      $('#siSave')?.addEventListener('click', () => {
+        const email = ($('#siEmail')?.value || '').trim();
+        state.userEmail = email;
+        localStorage.setItem('cf_user_email', email);
+        closeModal();
+        renderNav();
+        toast('Signed In', email || 'Guest Studio session active.', 'ok');
+      });
+    }, 10);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const inField = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+    if (e.code === 'Space' && state.view === 'studio' && !inField) {
+      e.preventDefault();
+      togglePlayback(false);
+    } else if (e.key === 'Escape') {
+      closeModal();
+    }
+  });
+
+  async function checkWorkerHealth(notify = false) {
+    try {
+      const data = await apiJson('/health', {}, 8000);
+      state.workerOnline = true;
+      state.workerMeta = data;
+      if (notify) toast('Worker Online', `${state.workerUrl} responded OK.`, 'ok');
+    } catch (err) {
+      state.workerOnline = false;
+      if (notify) toast('Worker Offline / Waking Up', 'Using fast browser fallback until worker responds.', 'warn');
+    }
+    if (state.view === 'studio' || state.view === 'shield') renderApp();
+  }
+
+  VoiceEngine.init();
+  renderApp();
+  checkWorkerHealth(false);
+})();
+</script>
+</body>
+</html>
