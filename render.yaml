@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: cineflow-worker
+    runtime: docker
+    rootDir: worker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    plan: free
+    envVars:
+      - key: DATA_DIR
+        value: /tmp/cineflow_data
+      - key: MEDIA_ROOT
+        value: /tmp/cineflow_media
+      - key: WEB_URL
+        value: https://cineflow-web.onrender.com
+      - key: ALLOWED_ORIGINS
+        value: https://cineflow-web.onrender.com,https://mctouchmedia.com,http://localhost:8000,http://127.0.0.1:8000
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: NVIDIA_LLM_MODEL
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET
+        value: cineflow-media
+      - key: R2_PUBLIC_URL
+        sync: false
+
+  - type: web
+    name: cineflow-web
+    runtime: static
+    rootDir: web
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
